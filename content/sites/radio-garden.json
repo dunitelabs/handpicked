@@ -1,0 +1,12 @@
+{
+  "name": "Radio Garden",
+  "url": "https://radio.garden/",
+  "tagline": "Spin the globe, hear the world.",
+  "description": "Radio Garden maps thousands of live radio stations onto a 3D globe. Drag to a city, press play, and listen to whatever is broadcasting there right now.",
+  "note": "Best experienced at night with headphones and no destination.",
+  "category": "music",
+  "tags": ["radio", "maps", "world", "ambient"],
+  "featured": false,
+  "addedAt": "2026-08-30",
+  "accent": "#ff9ecb"
+}

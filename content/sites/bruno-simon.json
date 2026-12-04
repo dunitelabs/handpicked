@@ -1,0 +1,12 @@
+{
+  "name": "Bruno Simon",
+  "url": "https://bruno-simon.com/",
+  "tagline": "A portfolio you can drive.",
+  "description": "Bruno Simon's portfolio drops you into a tiny 3D world where you steer a toy car across hills, ramps, and playful obstacles. It remains one of the most ambitious WebGL sites ever built.",
+  "note": "Turn the sound on and take the scenic route. Every corner of the map is hand-built.",
+  "category": "design",
+  "tags": ["3d", "webgl", "portfolio", "games"],
+  "featured": true,
+  "addedAt": "2026-11-18",
+  "accent": "#ffd166"
+}

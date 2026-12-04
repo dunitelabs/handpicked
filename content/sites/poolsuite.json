@@ -1,0 +1,12 @@
+{
+  "name": "Poolsuite",
+  "url": "https://poolsuite.net/",
+  "tagline": "An eternal summer on the internet.",
+  "description": "Poolsuite is a retro-futurist radio station and web experience built around the feeling of a 1980s poolside holiday. The music is good; the atmosphere is the real product.",
+  "note": "Leave the tab open. The FM dial rewards patience.",
+  "category": "music",
+  "tags": ["radio", "retro", "design", "vibes"],
+  "featured": false,
+  "addedAt": "2026-05-14",
+  "accent": "#ffb38a"
+}

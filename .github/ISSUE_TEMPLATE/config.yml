@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Add a site with a pull request
+    url: https://github.com/dunitelabs/handpicked/blob/main/CONTRIBUTING.md
+    about: The fastest path is one JSON file and a PR. This guide walks you through it.
+  - name: Read the contributing guide
+    url: https://github.com/dunitelabs/handpicked/blob/main/CONTRIBUTING.md
+    about: Criteria, field rules, and the review process.
+  - name: Request a removal or content change
+    url: https://github.com/dunitelabs/handpicked/issues/new?template=removal-request.yml
+    about: Own a listed site? Ask for it to be removed or edited and we will handle it promptly.
+  - name: Privacy and cookie policy
+    url: https://github.com/dunitelabs/handpicked/blob/main/README.md
+    about: How advertising, analytics, and your consent choices work.

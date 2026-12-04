@@ -1,0 +1,12 @@
+{
+  "name": "Neal.fun",
+  "url": "https://neal.fun/",
+  "tagline": "Small interactive toys with big curiosity.",
+  "description": "Neal Agarwal's collection of browser toys includes The Password Game, Life Stats, and a size comparison tool for everything from ants to galaxies. It is the internet at its most playful.",
+  "note": "The Password Game is a rite of passage. Do not skip the captcha.",
+  "category": "experiments",
+  "tags": ["interactive", "games", "curiosity", "singleplayer"],
+  "featured": true,
+  "addedAt": "2026-10-09",
+  "accent": "#d8ff4f"
+}

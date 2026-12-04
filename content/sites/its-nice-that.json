@@ -1,0 +1,12 @@
+{
+  "name": "It's Nice That",
+  "url": "https://www.itsnicethat.com/",
+  "tagline": "Daily creative culture, carefully chosen.",
+  "description": "It's Nice That covers graphic design, illustration, photography, and the people behind the work. The site is a daily dose of craft at a time when most feeds optimize for outrage.",
+  "note": "The Projects section is where the portfolio inspiration lives.",
+  "category": "design",
+  "tags": ["editorial", "illustration", "photography", "inspiration"],
+  "featured": false,
+  "addedAt": "2026-07-05",
+  "accent": "#ff7a59"
+}

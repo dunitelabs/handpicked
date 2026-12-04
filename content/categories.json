@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "design",
+    "name": "Design & Craft",
+    "description": "Interfaces, portfolios, and studios pushing pixels with intent.",
+    "accent": "#ff7a59"
+  },
+  {
+    "slug": "experiments",
+    "name": "Experiments & Toys",
+    "description": "Playable ideas, weird tools, and delightful dead ends.",
+    "accent": "#d8ff4f"
+  },
+  {
+    "slug": "data",
+    "name": "Data & Visual Essays",
+    "description": "Numbers turned into stories you can actually feel.",
+    "accent": "#62d9ff"
+  },
+  {
+    "slug": "science",
+    "name": "Science & Space",
+    "description": "Maps, models, and windows into how the universe works.",
+    "accent": "#9f8cff"
+  },
+  {
+    "slug": "music",
+    "name": "Music & Sound",
+    "description": "Places to listen, wander, and rediscover the joy of audio.",
+    "accent": "#ff9ecb"
+  },
+  {
+    "slug": "reading",
+    "name": "Words & Ideas",
+    "description": "Essays, archives, and rabbit holes worth your attention.",
+    "accent": "#f5c26b"
+  },
+  {
+    "slug": "code",
+    "name": "Code & Shaders",
+    "description": "The web as a canvas for math, graphics, and craft.",
+    "accent": "#7dffc4"
+  },
+  {
+    "slug": "culture",
+    "name": "Culture & Community",
+    "description": "Collections, communities, and the people shaping the web.",
+    "accent": "#ffb38a"
+  }
+]

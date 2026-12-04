@@ -1,0 +1,12 @@
+{
+  "name": "The Marginalian",
+  "url": "https://www.themarginalian.org/",
+  "tagline": "Essays for the inner life.",
+  "description": "Maria Popova's Marginalian is an ever-growing archive of essays on art, science, philosophy, and what it means to be human. It rewards slow reading and repeated visits.",
+  "note": "Search for 'The Creative Magic of the Ordinary' and follow the links.",
+  "category": "reading",
+  "tags": ["essays", "philosophy", "literature", "archive"],
+  "featured": false,
+  "addedAt": "2026-06-19",
+  "accent": "#f5c26b"
+}

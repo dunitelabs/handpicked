@@ -1,69 +1,200 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { AdSlot } from "@/components/ad-slot";
+import { CategoryCard } from "@/components/category-card";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { SectionHeading } from "@/components/section-heading";
+import { SiteCard } from "@/components/site-card";
+import { siteConfig } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
+import {
+  getCategoryCounts,
+  getCategories,
+  getFeaturedSites,
+  getSites,
+  getStats,
+} from "@/lib/sites";
+
+export const metadata = pageMetadata({
+  title: siteConfig.tagline,
+  description: siteConfig.description,
+  path: "/",
+});
+
+export default function HomePage() {
+  const stats = getStats();
+  const featured = getFeaturedSites();
+  const categories = getCategories();
+  const categoryCounts = getCategoryCounts();
+  const latest = getSites().slice(0, 6);
+  const categoryNames = new Map(categories.map((category) => [category.slug, category.name]));
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    inLanguage: "en",
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
+
+  const featuredJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Featured sites",
+    itemListElement: featured.map((site, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: site.name,
+      url: `${siteConfig.url}/sites/${site.slug}`,
+    })),
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <JsonLd data={websiteJsonLd} />
+      <JsonLd data={featuredJsonLd} />
+
+      <section className="relative overflow-hidden">
+        <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="container-page relative pt-20 pb-16 sm:pt-28">
+          <div className="animate-rise max-w-4xl">
+            <p className="eyebrow">Curated by the community · Est. {siteConfig.launchYear}</p>
+            <h1 className="display-title mt-7 text-[clamp(2.9rem,9vw,6.4rem)]">
+              The web is <em className="italic-display text-lime">still</em> full of wonder.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
+              Handpicked is a curated directory of sites worth your attention. Every entry gets a
+              live screenshot, a short description, and a place in the open-source collection.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/sites" className="btn-primary">
+                Explore {stats.sites} sites
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link href="/contribute" className="btn-ghost">
+                Submit a site
+                <ArrowUpRightIcon className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <dl className="mt-16 grid max-w-2xl grid-cols-3 gap-6 border-t border-line/70 pt-8">
+            {[
+              { label: "Hand-picked sites", value: stats.sites },
+              { label: "Categories", value: stats.categories },
+              { label: "Tags", value: stats.tags },
+            ].map((item) => (
+              <div key={item.label}>
+                <dt className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+                  {item.label}
+                </dt>
+                <dd className="stat-number mt-2 text-paper">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="container-page mt-12 scroll-mt-24">
+        <SectionHeading
+          eyebrow="Start here"
+          title={
+            <>
+              Four sites to <em className="italic-display text-lime">lose yourself</em> in.
+            </>
+          }
+          action={{ href: "/sites", label: "See every site" }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {featured.map((site, index) => (
+            <SiteCard
+              key={site.slug}
+              site={site}
+              categoryLabel={categoryNames.get(site.category) ?? site.category}
+              index={index}
+              priority={index < 2}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="categories" className="container-page mt-24 scroll-mt-24">
+        <SectionHeading
+          eyebrow="Browse"
+          title="Find your corner of the web."
+          description="Every site is filed under one category and a handful of tags, so you can wander with intent."
+          action={{ href: "/categories", label: "All categories" }}
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {categoryCounts.map((category) => (
+            <CategoryCard key={category.slug} category={category} count={category.count} />
+          ))}
+        </div>
+      </section>
+
+      <section className="container-page mt-24">
+        <AdSlot label="Advertisement" />
+      </section>
+
+      <section className="container-page mt-24">
+        <SectionHeading
+          eyebrow="Fresh finds"
+          title="Latest additions."
+          action={{ href: "/sites", label: "Browse all" }}
+        />{" "}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {latest.map((site, index) => (
+            <SiteCard
+              key={site.slug}
+              site={site}
+              categoryLabel={categoryNames.get(site.category) ?? site.category}
+              index={index}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="container-page mt-24">
+        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface/50 p-8 sm:p-12">
+          <div
+            className="grid-lines pointer-events-none absolute inset-0 opacity-60"
+            aria-hidden="true"
+          />
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-xl">
+              <p className="eyebrow">Open source</p>
+              <h2 className="display-title mt-4 text-4xl sm:text-5xl">Add the next great site.</h2>
+              <p className="mt-4 leading-relaxed text-muted">
+                The collection grows by pull request. If a site made you stop scrolling, it belongs
+                here.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contribute" className="btn-primary">
+                How to contribute
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <a
+                href={siteConfig.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                Star on GitHub
+                <ArrowUpRightIcon className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,0 +1,12 @@
+{
+  "name": "Linear",
+  "url": "https://linear.app/",
+  "tagline": "Software that feels engineered to disappear.",
+  "description": "Linear's site is a masterclass in restraint: precise type, fast interactions, and product screenshots that do the talking. It set the visual tone for a generation of developer tools.",
+  "note": "Scroll slowly. Notice how little decoration each section needs.",
+  "category": "design",
+  "tags": ["product", "typography", "saas", "minimalism"],
+  "featured": false,
+  "addedAt": "2026-04-02",
+  "accent": "#c9b6ff"
+}

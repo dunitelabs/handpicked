@@ -1,0 +1,12 @@
+{
+  "name": "NASA Eyes",
+  "url": "https://eyes.nasa.gov/",
+  "tagline": "The solar system, in your browser.",
+  "description": "NASA's Eyes visualizations let you ride along with spacecraft, explore planets in 3D, and watch near-Earth objects move in real time. It turns public science data into something you can fly through.",
+  "note": "Open the Solar System view and zoom out until Earth is a single pixel.",
+  "category": "science",
+  "tags": ["space", "3d", "simulation", "education"],
+  "featured": true,
+  "addedAt": "2026-09-21",
+  "accent": "#9f8cff"
+}

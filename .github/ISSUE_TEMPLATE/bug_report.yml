@@ -1,0 +1,49 @@
+name: Report a problem
+description: Report a dead link, a broken screenshot, or a bug in the site.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - A listed site is dead or has changed
+        - A screenshot is broken or wrong
+        - A content or typo issue
+        - A layout or accessibility bug
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page or site
+      description: The URL or slug where you saw the problem.
+      placeholder: /sites/the-pudding
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include your browser and device if it is a visual bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help.
+    validations:
+      required: false

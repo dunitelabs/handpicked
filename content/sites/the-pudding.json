@@ -1,0 +1,12 @@
+{
+  "name": "The Pudding",
+  "url": "https://pudding.cool/",
+  "tagline": "Visual essays about culture, measured.",
+  "description": "The Pudding explains human questions with data and gorgeous interactive storytelling, from wedding dress trends to the shape of hit songs. Every piece is a reminder that charts can be journalism.",
+  "note": "Start with 'The Largest Vocabulary in Hip Hop' and lose an afternoon.",
+  "category": "data",
+  "tags": ["data-viz", "journalism", "interactive", "culture"],
+  "featured": true,
+  "addedAt": "2026-10-27",
+  "accent": "#ff6b9d"
+}

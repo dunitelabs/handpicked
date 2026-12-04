@@ -1,0 +1,74 @@
+name: Suggest a site
+description: Propose a website for the Handpicked collection.
+title: "[Site]: "
+labels: ["site suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. You can also add the site directly with a pull request
+        — see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md). This issue is the right
+        place if you would rather not write the JSON yourself.
+
+  - type: input
+    id: url
+    attributes:
+      label: Site URL
+      description: The canonical https:// address.
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+      placeholder: Example Studio
+    validations:
+      required: true
+
+  - type: input
+    id: tagline
+    attributes:
+      label: One-line tagline
+      description: What is it, in a handful of words?
+      placeholder: A portfolio you can drive.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Why it belongs
+      description: What does it do that is distinctive? Why is it worth a stranger's time?
+      placeholder: Two or three sentences, in your own words.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - design
+        - experiments
+        - data
+        - science
+        - music
+        - reading
+        - code
+        - culture
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am not the owner, or I am suggesting my own site without payment.
+          required: true
+        - label: The link works and the site is safe to open.
+          required: true
+        - label: This is not already in the collection.
+          required: true

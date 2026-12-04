@@ -1,36 +1,317 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Handpicked
 
-First, run the development server:
+**A curated, open-source gallery of the internet's best sites.**
+
+Live screenshots · short descriptions · one JSON file per entry
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![MIT license](https://img.shields.io/badge/license-MIT-d8ff4f)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-d8ff4f)
+
+[Browse the collection](https://handpicked.dunitelabs.com) · [Contribute a site](CONTRIBUTING.md) · [Report a dead link](https://github.com/dunitelabs/handpicked/issues)
+
+</div>
+
+---
+
+## What is this?
+
+Handpicked is a curated directory of websites that are worth your attention:
+playable portfolios, data essays, live radio globes, shader playgrounds, and other
+things that make the browser feel bigger.
+
+Every entry gets a live screenshot, a short description, a category, and a set of
+tags. The whole collection is stored as JSON in this repository, which means it is
+reviewable, versioned, and open to anyone with a pull request.
+
+There are no affiliate links, no sponsored placements, and no algorithmic feed. The
+directory is supported by clearly labeled advertising, and both advertising and
+analytics are opt-in: nothing non-essential loads until a visitor consents.
+
+## Features
+
+- **Static-first and fast.** Every site, category, and tag page is pre-rendered with
+  `generateStaticParams`. The only client-side JavaScript is search, filtering, and
+  the screenshot fallback chain.
+- **SEO built in, not bolted on.** Canonical URLs, per-page Open Graph metadata,
+  generated OG images, JSON-LD, `sitemap.xml`, `robots.txt`, RSS, and a PWA manifest.
+- **Live screenshots with graceful failure.** Cards try two screenshot services,
+  then fall back to an accent-tinted monogram instead of a broken image.
+- **One file per site.** Contributor pull requests never conflict over a shared
+  `data.ts` file. A Zod schema validates every entry in CI.
+- **Privacy-first by default.** A small, dependency-free consent banner gates
+  analytics and advertising. Nothing non-essential runs until the visitor opts
+  in, and the choice can be changed any time from the footer.
+- **Legal pages included.** Ready-made `/legal`, `/privacy`, and `/terms` routes,
+  plus a removal-request issue template, so a directory of other people's sites
+  has a clear content policy and takedown path.
+- **Contributor tooling.** `pnpm new` scaffolds an entry, `pnpm validate` checks it,
+  and `pnpm check:links` audits outbound links.
+- **Self-hosted fonts.** Geist and Instrument Serif ship with the site. No runtime
+  request to Google Fonts, no layout shift from a third-party font loader.
+- **Accessible by default.** Skip link, semantic landmarks, visible focus states,
+  reduced-motion support, and descriptive link labels.
+
+## Stack
+
+| Layer      | Choice                                               |
+| ---------- | ---------------------------------------------------- |
+| Framework  | Next.js 16 (App Router, Cache Components, Turbopack) |
+| UI         | React 19, TypeScript, Tailwind CSS v4                |
+| Content    | JSON files validated with Zod                        |
+| Fonts      | `geist` (self-hosted) + Instrument Serif (local)     |
+| Validation | Zod, ESLint, Prettier, `tsc`, GitHub Actions         |
+| Deployment | Vercel, Netlify, or any Node host                    |
+
+## Quick start
+
+Requires **Node.js 22+** and **pnpm 11+**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/dunitelabs/handpicked.git
+cd handpicked
+pnpm install
+cp .env.example .env.local   # then set your URLs
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+.
+├─ content/
+│  ├─ categories.json          # the eight categories and their accent colors
+│  └─ sites/
+│     ├─ bruno-simon.json      # one file per site; the file name is the slug
+│     └─ …
+├─ public/
+│  └─ previews/                # optional pinned screenshots
+├─ scripts/
+│  ├─ validate-content.ts      # pnpm validate
+│  ├─ new-site.ts              # pnpm new
+│  └─ check-links.ts           # pnpm check:links
+├─ src/
+│  ├─ app/
+│  │  ├─ page.tsx              # home: hero, featured, categories, latest
+│  │  ├─ sites/page.tsx        # searchable, filterable collection
+│  │  ├─ sites/[slug]/         # detail page + generated OG image
+│  │  ├─ categories/[category]/
+│  │  ├─ tags/[tag]/           # noindex, but useful for navigation
+│  │  ├─ about/ contribute/    # editorial pages
+│  │  ├─ legal/ privacy/ terms/ # policies, content policy, terms of use
+│  │  ├─ opengraph-image.tsx   # default social image
+│  │  ├─ sitemap.ts robots.ts manifest.ts
+│  │  ├─ ads.txt/route.ts      # authorized ad sellers (from env)
+│  │  └─ feed.xml/route.ts     # RSS 2.0
+│  ├─ components/              # cards, gallery, header, footer, consent, ad slot
+│  └─ lib/
+│     ├─ schema.ts             # Zod schemas and types
+│     ├─ sites.ts              # server-only content loader
+│     ├─ seo.ts                # canonical metadata helper
+│     ├─ config.ts             # branding, site URLs, legal details
+│     ├─ ads.ts                # advertising configuration
+│     └─ utils.ts              # formatting, preview sources, XML escaping
+└─ .github/                    # CI, PR template, issue form
+```
 
-## Learn More
+## Add a site
 
-To learn more about Next.js, take a look at the following resources:
+1. Create `content/sites/<slug>.json` (or run `pnpm new`).
+2. Fill in the fields below.
+3. Run `pnpm validate` and `pnpm dev`.
+4. Open a pull request.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+  "name": "Bruno Simon",
+  "url": "https://bruno-simon.com/",
+  "tagline": "A portfolio you can drive.",
+  "description": "Bruno Simon's portfolio drops you into a tiny 3D world where you steer a toy car across hills, ramps, and playful obstacles. It remains one of the most ambitious WebGL sites ever built.",
+  "note": "Turn the sound on and take the scenic route.",
+  "category": "design",
+  "tags": ["3d", "webgl", "portfolio"],
+  "featured": false,
+  "addedAt": "2026-12-03",
+  "accent": "#ffd166"
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Field         | Required | Notes                                                                    |
+| ------------- | :------: | ------------------------------------------------------------------------ |
+| `name`        |   Yes    | 2–60 characters.                                                         |
+| `url`         |   Yes    | Must be `https://`.                                                      |
+| `tagline`     |   Yes    | 8–90 characters, one line.                                               |
+| `description` |   Yes    | 60–320 characters, two clear sentences.                                  |
+| `note`        |    No    | 20–400 characters. A curator's tip, not a second description.            |
+| `category`    |   Yes    | A slug from `content/categories.json`.                                   |
+| `tags`        |   Yes    | 1–6 lowercase kebab-case tags, no duplicates.                            |
+| `featured`    |    No    | Boolean, defaults to `false`.                                            |
+| `addedAt`     |   Yes    | ISO date (`YYYY-MM-DD`).                                                 |
+| `accent`      |   Yes    | 6-digit hex color used for the card glow and fallback.                   |
+| `preview`     |    No    | Local path such as `/previews/site.jpg` to override the live screenshot. |
 
-## Deploy on Vercel
+The JSON file name becomes the URL slug, so `the-pudding.json` is served at
+`/sites/the-pudding`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command             | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `pnpm dev`          | Start the dev server with Turbopack.                   |
+| `pnpm build`        | Production build (all content pages pre-rendered).     |
+| `pnpm start`        | Serve the production build.                            |
+| `pnpm validate`     | Validate categories and every site JSON file with Zod. |
+| `pnpm new`          | Interactively scaffold a new site JSON file.           |
+| `pnpm check:links`  | Check outbound links; fails only on 404/410.           |
+| `pnpm lint`         | Run ESLint.                                            |
+| `pnpm typecheck`    | Run `tsc --noEmit`.                                    |
+| `pnpm format`       | Format with Prettier + Tailwind class sorting.         |
+| `pnpm format:check` | Verify formatting without writing.                     |
+| `pnpm verify`       | Validate, format-check, lint, typecheck, and build.    |
+
+## How screenshots work
+
+Cards request a screenshot from [thum.io](https://thum.io), then fall back to
+WordPress mShots. Each source gets 20 seconds. If both fail, the card keeps a
+typographic monogram tinted with the site's `accent` color. Nothing looks broken.
+
+To pin a preview, add an image to `public/previews/` and set `preview` in the JSON.
+See [`public/previews/README.md`](public/previews/README.md).
+
+## SEO notes
+
+- All collection pages are statically generated; filters run on top of already
+  rendered content, so crawlers see the full list.
+- Each page has a canonical URL and Open Graph/Twitter metadata.
+- OG images are generated at build time with `next/og` (home and every site page).
+- Structured data: `WebSite` + `ItemList` on the home page, `CollectionPage` +
+  `BreadcrumbList` on categories, `WebSite` + `BreadcrumbList` on site pages,
+  `AboutPage` on the about page.
+- `sitemap.xml` includes every indexable route. Tag pages are intentionally
+  `noindex, follow` to avoid thin content while keeping internal links useful.
+- `feed.xml` is a valid RSS 2.0 feed of the latest additions.
+- Third-party scripts (ads, analytics) are gated behind explicit consent and only
+  load after a visitor opts in.
+
+## Configuration
+
+| What                                 | Where                                   |
+| ------------------------------------ | --------------------------------------- |
+| Site name, tagline, URLs             | `src/lib/config.ts`                     |
+| Legal operator, emails, jurisdiction | `src/lib/config.ts` (or `.env.local`)   |
+| Colors, fonts, animations            | `src/app/globals.css` (`@theme` tokens) |
+| Categories and accents               | `content/categories.json`               |
+| Header/footer navigation             | `src/lib/config.ts`                     |
+| Advertising                          | `src/lib/ads.ts` (or `.env.local`)      |
+| Site URL and repo URL                | `.env.local`                            |
+
+Set these before deploying:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://handpicked.dunitelabs.com
+NEXT_PUBLIC_REPO_URL=https://github.com/dunitelabs/handpicked
+
+# Legal details (shown on /legal, /privacy, /terms)
+NEXT_PUBLIC_LEGAL_OPERATOR="Dunite Labs"
+NEXT_PUBLIC_CONTACT_EMAIL=hello@dunitelabs.com
+NEXT_PUBLIC_PRIVACY_EMAIL=privacy@dunitelabs.com
+NEXT_PUBLIC_LEGAL_JURISDICTION="Your country or state"
+
+# Advertising (optional)
+NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-0000000000000000
+NEXT_PUBLIC_ADSENSE_SLOT=0000000000
+```
+
+`NEXT_PUBLIC_SITE_URL` powers canonical URLs, Open Graph URLs, the sitemap, and
+RSS links. `NEXT_PUBLIC_REPO_URL` powers every "Contribute", "View source", and
+removal link. See [`.env.example`](.env.example) for the full list.
+
+## Advertising
+
+Ads are optional and off by default. With no `NEXT_PUBLIC_ADSENSE_CLIENT`, the app
+loads no ad scripts and renders nothing in production (a labeled placeholder shows
+during development so you can see the layout).
+
+When a publisher id is set:
+
+- `src/components/ad-script.tsx` loads the network script **only after** a visitor
+  grants advertising consent, and boots Google Consent Mode v2 with everything
+  denied by default.
+- `src/components/ad-slot.tsx` renders responsive, clearly labeled units. They are
+  placed on the home page, the collection, and each site page.
+- `/ads.txt` publishes your authorized-seller record for the configured publisher.
+
+Ads never influence which sites are listed or how they are described.
+
+## Legal, content policy, and takedowns
+
+A directory built from other people's websites needs clear rules, so they ship
+with the project:
+
+- **`/legal`** — content and copyright policy: screenshots are third-party
+  previews, names are used referentially, there is no affiliation or endorsement,
+  and removal is always available.
+- **`/privacy`** — a Privacy & Cookie Policy covering server logs, consent,
+  advertising partners (Google/AdSense and the DoubleClick cookie), GDPR and
+  CCPA/CPRA rights, and how to opt out.
+- **`/terms`** — Terms of Use covering acceptable use, intellectual property,
+  third-party links, advertising, contributions, disclaimers, and liability.
+- **Removal requests** — the [`removal-request.yml`](.github/ISSUE_TEMPLATE/removal-request.yml)
+  issue form gives site owners a fast, free path to have a listing changed or
+  removed.
+
+Before launch, set the operator, contact emails, and jurisdiction (see
+Configuration above). They currently fall back to generic defaults in
+`src/lib/config.ts`; the repository links in `.github/ISSUE_TEMPLATE/config.yml`
+already point at `github.com/dunitelabs/handpicked`.
+
+> The policy pages are a solid, good-faith starting point, not legal advice. If you
+> are in the EU, check whether you also need an Impressum, and have the pages
+> reviewed for your jurisdiction before relying on them.
+
+## Deployment
+
+### Vercel
+
+1. Import the repository.
+2. Add `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_REPO_URL` in Project Settings →
+   Environment Variables.
+3. Deploy. Build command: `pnpm build`.
+
+### Netlify
+
+Use the official Next.js runtime, set the same environment variables, and let
+Netlify run `pnpm build`.
+
+### Any Node host
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm start
+```
+
+Content is read at build time, so a new site means a new deployment. The included
+GitHub Action validates every pull request before it can merge.
+
+## Contributing
+
+Contributions are welcome — sites, copy edits, accessibility fixes, and tooling.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first, then open a pull request.
+
+By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Handpicked contributors.
+
+Screenshots and site names belong to their respective owners and are used here for
+identification and commentary. If you own a site listed here and want it removed or
+changed, open a [removal request](.github/ISSUE_TEMPLATE/removal-request.yml) or use
+the contact details on `/legal` — it will be handled promptly and free of charge.

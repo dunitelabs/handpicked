@@ -1,0 +1,81 @@
+name: Removal or content request
+description: Ask for a listing (or its screenshot or description) to be changed or removed.
+title: "[Removal]: "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We want to get this right. If a site you own is listed here and you would like it
+        removed, renamed, re-described, or re-screenshotted, fill this in and we will act on
+        it promptly. You do not need to give a reason.
+
+        If you prefer email, contact details are on our
+        [Legal &amp; content page](../blob/main/README.md#content-policy-takedowns-and-attribution).
+
+  - type: input
+    id: listing
+    attributes:
+      label: Listing URL or name
+      description: The Handpicked page for the site, or its name.
+      placeholder: https://handpicked.dunitelabs.com/sites/example
+    validations:
+      required: true
+
+  - type: input
+    id: site
+    attributes:
+      label: The site it links to
+      description: The address of the site involved, if different from above.
+      placeholder: https://example.com
+    validations:
+      required: false
+
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the site
+      options:
+        - I own the site
+        - I represent the owner
+        - Other (explain below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: action
+    attributes:
+      label: What would you like us to do?
+      options:
+        - Remove the listing entirely
+        - Change the name or description
+        - Replace the screenshot
+        - Fix a broken or wrong link
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (optional)
+      description: Anything that helps us act correctly. A reason is not required.
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact email (optional)
+      description: Only if you want a reply. We will not publish it.
+      placeholder: you@example.com
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: good_faith
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am the owner or an authorized representative, and this request is made in good faith.
+          required: true

@@ -1,0 +1,12 @@
+{
+  "name": "Shadertoy",
+  "url": "https://www.shadertoy.com/",
+  "tagline": "A playground for pixels and math.",
+  "description": "Shadertoy lets developers write GLSL shaders that render in real time, then share them with a community of graphics obsessives. The results range from raymarched worlds to hypnotic noise.",
+  "note": "Open any featured shader, then switch to the Shader tab to read the source.",
+  "category": "code",
+  "tags": ["glsl", "graphics", "webgl", "community"],
+  "featured": false,
+  "addedAt": "2026-05-31",
+  "accent": "#7dffc4"
+}

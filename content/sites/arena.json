@@ -1,0 +1,12 @@
+{
+  "name": "Are.na",
+  "url": "https://www.are.na/",
+  "tagline": "A quiet place to collect and connect ideas.",
+  "description": "Are.na is a collaborative research tool that feels more like a garden than a feed. Channels of images, links, and notes let you follow other people's thinking without ads or algorithms.",
+  "note": "Browse the Web Design and Architecture channels first.",
+  "category": "culture",
+  "tags": ["community", "research", "collections", "slow-web"],
+  "featured": false,
+  "addedAt": "2026-07-24",
+  "accent": "#ffb38a"
+}

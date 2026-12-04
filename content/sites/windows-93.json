@@ -1,0 +1,12 @@
+{
+  "name": "Windows 93",
+  "url": "https://windows93.net/",
+  "tagline": "A desktop from a timeline that never was.",
+  "description": "Windows 93 is a browser-based parody operating system packed with fake apps, hidden games, and absurd Easter eggs. It is part art project, part playground, and entirely worth clicking around.",
+  "note": "Try the terminal. Then try opening everything at once.",
+  "category": "experiments",
+  "tags": ["retro", "parody", "desktop", "easter-eggs"],
+  "featured": false,
+  "addedAt": "2026-08-12",
+  "accent": "#62d9ff"
+}

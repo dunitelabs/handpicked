@@ -1,0 +1,12 @@
+{
+  "name": "Godly",
+  "url": "https://godly.website/",
+  "tagline": "Astronomically good web design inspiration.",
+  "description": "Godly curates the best of the web into a fast, opinionated gallery of agencies, portfolios, and product sites. It is a reliable antidote to generic landing pages.",
+  "note": "Filter by 3D or Typography when you need a jolt.",
+  "category": "design",
+  "tags": ["inspiration", "gallery", "agencies", "curation"],
+  "featured": false,
+  "addedAt": "2026-03-16",
+  "accent": "#ffd166"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Our World in Data",
+  "url": "https://ourworldindata.org/",
+  "tagline": "Research and data for a better world.",
+  "description": "Our World in Data publishes rigorous, open-access research on the biggest questions humanity faces, with charts that are as clear as they are beautiful. It is what evidence-based optimism looks like.",
+  "note": "Start with the global extreme poverty chart and follow the sources.",
+  "category": "data",
+  "tags": ["research", "charts", "open-data", "science"],
+  "featured": false,
+  "addedAt": "2026-04-28",
+  "accent": "#62d9ff"
+}
