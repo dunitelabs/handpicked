@@ -1,7 +1,8 @@
 import Link from "next/link";
 
+import { GitHubIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
-import { navLinks } from "@/lib/config";
+import { navLinks, siteConfig } from "@/lib/config";
 
 function ArrowIcon({ className }: { className?: string }) {
   return (
@@ -32,6 +33,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={siteConfig.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="icon-button hidden sm:inline-flex"
+            aria-label="View the source on GitHub"
+          >
+            <GitHubIcon className="h-4 w-4" />
+          </a>
+
           <Link href="/submit" className="btn-primary hidden sm:inline-flex">
             Submit a site
             <ArrowIcon className="h-3.5 w-3.5" />
@@ -57,10 +68,18 @@ export function SiteHeader() {
                   </Link>
                 ))}
                 <div className="my-2 h-px bg-line" />
+                <Link href="/contribute">
+                  Contribute
+                  <ArrowIcon className="h-3.5 w-3.5 text-muted" />
+                </Link>
                 <Link href="/submit">
                   Submit a site
                   <ArrowIcon className="h-3.5 w-3.5 text-lime" />
                 </Link>
+                <a href={siteConfig.repo} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                  <span className="text-[10px] tracking-widest text-muted uppercase">Source</span>
+                </a>
               </nav>
             </div>
           </details>

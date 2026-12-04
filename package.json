@@ -4,6 +4,7 @@
   "private": true,
   "description": "A curated, open-source gallery of the internet's best sites.",
   "license": "MIT",
+  "author": "Dunite Labs",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

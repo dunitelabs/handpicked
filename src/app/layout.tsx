@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  authors: [{ name: siteConfig.author, url: siteConfig.url }],
+  authors: [{ name: siteConfig.author, url: siteConfig.repo }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
   keywords: [
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "curated website directory",
     "web design gallery",
     "creative web design",
-    "handpicked website directory",
+    "open source directory",
   ],
   category: "technology",
   alternates: {

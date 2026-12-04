@@ -38,6 +38,13 @@ export default function SubmitPage() {
           Fill in the form, or paste a site JSON object if you prefer. Either way it is validated
           the moment you send it, and a maintainer reviews it by hand before it goes live.
         </p>
+        <p className="mt-4 text-sm text-muted">
+          Prefer Git?{" "}
+          <Link href="/contribute" className="font-medium text-lime hover:text-lime-soft">
+            Contribute with a pull request
+          </Link>{" "}
+          instead.
+        </p>
       </header>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">

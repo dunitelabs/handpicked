@@ -3,9 +3,9 @@
 Thanks for helping the collection get better. This guide covers the two common
 contributions: **adding a site** and **changing the code**.
 
-> **Not on the team?** You do not need this guide or a GitHub account to suggest a
-> site — use the form at `/submit` on the live site. The steps below are for
-> maintainers with repository access.
+> **Prefer not to use Git?** You do not need a GitHub account to suggest a site —
+> use the form at `/submit` on the live site. Everything below is the pull-request
+> path, and pull requests are very welcome.
 
 Before you start, please read the [Code of Conduct](CODE_OF_CONDUCT.md).
 

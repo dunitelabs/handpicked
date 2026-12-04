@@ -3,6 +3,9 @@ contact_links:
   - name: Add a site with a pull request
     url: https://github.com/dunitelabs/handpicked/blob/main/CONTRIBUTING.md
     about: The fastest path is one JSON file and a PR. This guide walks you through it.
+  - name: Suggest a site without a GitHub account
+    url: https://handpicked.dunitelabs.com/submit
+    about: Use the submission form on the live site — no account and no JSON required.
   - name: Read the contributing guide
     url: https://github.com/dunitelabs/handpicked/blob/main/CONTRIBUTING.md
     about: Criteria, field rules, and the review process.

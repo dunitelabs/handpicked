@@ -12,10 +12,10 @@ function trimSlash(value: string) {
  */
 export const siteConfig = {
   name: "Handpicked",
-  author: "Handpicked contributors",
+  author: "Dunite Labs",
   tagline: "A curated gallery of the internet's best sites.",
   description:
-    "Handpicked is a hand-curated directory of remarkable websites. Every entry gets a live screenshot, a short description, and a category — and you can suggest the next one in a couple of minutes.",
+    "Handpicked is an open-source, hand-curated directory of remarkable websites. Every entry gets a live screenshot, a short description, and a category — add one with a pull request, or through our submission form.",
   url: trimSlash(rawUrl),
   repo: trimSlash(rawRepo),
   /** Used for deterministic sitemap dates under Cache Components. */
@@ -52,4 +52,4 @@ export const legalConfig = {
 } as const;
 
 /** Where takedown and removal requests are received. */
-export const removalChannel = `mailto:${legalConfig.contactEmail}?subject=Listing%20removal%20request`;
+export const removalChannel = `${siteConfig.repo}/issues/new?template=removal-request.yml`;

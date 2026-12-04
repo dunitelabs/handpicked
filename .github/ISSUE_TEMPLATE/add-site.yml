@@ -6,9 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the suggestion. You can also add the site directly with a pull request
-        — see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md). This issue is the right
-        place if you would rather not write the JSON yourself.
+        Thanks for the suggestion. The fastest path is the submission form on the live
+        site: https://handpicked.dunitelabs.com/submit — or add the site directly with a
+        pull request, see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md). This issue is
+        the right place if you would rather not write the JSON yourself.
 
   - type: input
     id: url

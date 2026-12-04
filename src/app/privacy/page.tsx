@@ -105,8 +105,8 @@ export default function PrivacyPage() {
             choose to add. We use these only to review and, if needed, credit your suggestion.
           </li>
           <li>
-            <strong>Messages you send us.</strong> If you email us, we receive whatever you choose
-            to include.
+            <strong>Messages you send us.</strong> If you email us or open a GitHub issue, we
+            receive whatever you choose to include.
           </li>
         </ul>
         <p>

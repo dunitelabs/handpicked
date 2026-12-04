@@ -2,7 +2,7 @@
 
 # Handpicked
 
-**A hand-curated gallery of the internet's best sites.**
+**A curated, open-source gallery of the internet's best sites.**
 
 Live screenshots · short descriptions · one JSON file per entry
 
@@ -10,9 +10,9 @@ Live screenshots · short descriptions · one JSON file per entry
 ![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![MIT license](https://img.shields.io/badge/license-MIT-d8ff4f)
-![Submissions welcome](https://img.shields.io/badge/submissions-welcome-d8ff4f)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-d8ff4f)
 
-[Browse the collection](https://handpicked.dunitelabs.com) · [Submit a site](https://handpicked.dunitelabs.com/submit) · [Report a dead link](mailto:hello@dunitelabs.com)
+[Browse the collection](https://handpicked.dunitelabs.com) · [Contribute a site](CONTRIBUTING.md) · [Submit a site](https://handpicked.dunitelabs.com/submit)
 
 </div>
 
@@ -26,7 +26,7 @@ things that make the browser feel bigger.
 
 Every entry gets a live screenshot, a short description, a category, and a set of
 tags. The whole collection is stored as JSON in this repository, which means it is
-reviewable, versioned, and easy to review.
+reviewable, versioned, and open to anyone with a pull request.
 
 There are no affiliate links, no sponsored placements, and no algorithmic feed. The
 directory is supported by clearly labeled advertising, and both advertising and
@@ -103,7 +103,7 @@ Open [http://localhost:3000](http://localhost:3000).
 │  │  ├─ sites/[slug]/         # detail page + generated OG image
 │  │  ├─ categories/[category]/
 │  │  ├─ tags/[tag]/           # noindex, but useful for navigation
-│  │  ├─ about/ contribute/    # editorial pages
+│  │  ├─ about/ contribute/ submit/ # editorial pages + submission form
 │  │  ├─ legal/ privacy/ terms/ # policies, content policy, terms of use
 │  │  ├─ opengraph-image.tsx   # default social image
 │  │  ├─ sitemap.ts robots.ts manifest.ts
@@ -120,20 +120,21 @@ Open [http://localhost:3000](http://localhost:3000).
 └─ .github/                    # CI, PR template, issue form
 ```
 
-## Submitting a site
+## Add a site
 
-Anyone can suggest a site from the live page at `/submit`. The form posts JSON
-validated with the same Zod schema as the content files, then delivers it to the
-destination you configure under [Configuration](#configuration) (see
-`src/lib/submission.ts`). No account, no install — just a form, with a raw-JSON
-mode for people who would rather paste the object.
+Anyone can suggest a site from the live page at
+[`/submit`](https://handpicked.dunitelabs.com/submit). The form posts JSON validated
+with the same Zod schema as the content files, then delivers it to the destination
+you configure under [Configuration](#configuration) (see `src/lib/submission.ts`).
+No account, no install — just a form, with a raw-JSON mode for people who would
+rather paste the object.
 
-## Add a site (maintainers)
+To add a site to the repository directly:
 
 1. Create `content/sites/<slug>.json` (or run `pnpm new`).
 2. Fill in the fields below.
 3. Run `pnpm validate` and `pnpm dev`.
-4. Commit the file — content is read at build time, so it ships with the next deploy.
+4. Open a pull request.
 
 ```json
 {
@@ -317,17 +318,18 @@ GitHub Action validates every pull request before it can merge.
 
 ## Contributing
 
-Suggestions are welcome — use the form at `/submit`, or email
-[hello@dunitelabs.com](mailto:hello@dunitelabs.com). Code changes go through
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome — sites, copy edits, accessibility fixes, and tooling.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first, then open a pull request. Prefer not
+to use GitHub? Suggest a site through the form at `/submit`.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 Handpicked contributors.
+[MIT](LICENSE) © 2026 Dunite Labs.
 
 Screenshots and site names belong to their respective owners and are used here for
 identification and commentary. If you own a site listed here and want it removed or
-changed, email [hello@dunitelabs.com](mailto:hello@dunitelabs.com) or use the
-contact details on `/legal` — it will be handled promptly and free of charge.
+changed, open a [removal request](.github/ISSUE_TEMPLATE/removal-request.yml), email
+[hello@dunitelabs.com](mailto:hello@dunitelabs.com), or use the contact details on
+`/legal` — it will be handled promptly and free of charge.

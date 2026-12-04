@@ -34,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${siteConfig.url}/contribute`,
+      lastModified: siteConfig.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${siteConfig.url}/submit`,
       lastModified: siteConfig.updatedAt,
       changeFrequency: "monthly",

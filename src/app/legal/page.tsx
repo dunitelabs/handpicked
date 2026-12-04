@@ -20,7 +20,7 @@ const sections = [
     id: "about",
     title: "About this site",
     body: [
-      `${siteConfig.name} is a free, non-exclusive directory of websites we think are worth a look. It is operated by ${legalConfig.operator}. The collection is curated by hand: anyone can suggest a site through our submission form, and every suggestion is reviewed before it is added.`,
+      `${siteConfig.name} is a free, non-exclusive directory of websites we think are worth a look. It is operated by ${legalConfig.operator}. The collection is open source: the code and every listing live in a public repository, and anyone can propose a change through a pull request — or suggest a site through our submission form.`,
       "By using the site you agree to these terms of use and to the Privacy & Cookie Policy linked above.",
     ],
   },
@@ -155,6 +155,16 @@ export default function LegalPage() {
                 <Link href="/terms" className="footer-link">
                   Terms of use
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={`${siteConfig.repo}/blob/main/LICENSE`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link"
+                >
+                  MIT license (code)
+                </a>
               </li>
             </ul>
           </div>

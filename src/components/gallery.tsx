@@ -388,8 +388,8 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
             <div className="rounded-3xl border border-dashed border-line bg-surface/30 px-6 py-16 text-center">
               <p className="display-title text-3xl">Nothing here yet</p>
               <p className="mx-auto mt-3 max-w-md text-sm text-muted">
-                No sites match those filters. Try a different word or genre, or suggest the site you
-                were looking for.
+                No sites match those filters. Try a different word or genre, or add the site you
+                were looking for with a pull request.
               </p>
               <button type="button" onClick={reset} className="btn-ghost mt-6">
                 Clear filters

@@ -2,20 +2,27 @@ import Link from "next/link";
 
 import { CookiePreferencesButton } from "@/components/cookie-preferences-button";
 import { Logo } from "@/components/logo";
-import { legalConfig, removalChannel, siteConfig } from "@/lib/config";
+import { removalChannel, siteConfig } from "@/lib/config";
 import { getStats } from "@/lib/sites";
 
 const exploreLinks = [
   { href: "/sites", label: "All sites" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About" },
+  { href: "/contribute", label: "Contribute" },
   { href: "/submit", label: "Submit a site" },
 ];
 
 const projectLinks = [
+  { href: siteConfig.repo, label: "GitHub", external: true },
   { href: "/feed.xml", label: "RSS feed", external: false },
   { href: "/sitemap.xml", label: "Sitemap", external: false },
-  { href: `mailto:${legalConfig.contactEmail}`, label: "Contact", external: true },
+  { href: `${siteConfig.repo}/blob/main/LICENSE`, label: "MIT license", external: true },
+  {
+    href: `${siteConfig.repo}/blob/main/CODE_OF_CONDUCT.md`,
+    label: "Code of conduct",
+    external: true,
+  },
 ];
 
 const legalLinks = [
@@ -136,8 +143,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line/80 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {siteConfig.launchYear} {siteConfig.name}. Independent, hand-curated, no paid
-            placements.
+            © {siteConfig.launchYear} {siteConfig.name}. Free and open source under the MIT license.
           </p>
           <p className="font-mono text-[11px] tracking-wide">
             Built with Next.js · Content in JSON ·{" "}
