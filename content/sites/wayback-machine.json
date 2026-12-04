@@ -1,0 +1,11 @@
+{
+  "name": "Wayback Machine",
+  "url": "https://web.archive.org",
+  "tagline": "Hundreds of billions of pages, kept.",
+  "description": "Paste a URL and travel to any archived version of it, from last Tuesday back to the late nineties. The Internet Archive's snapshot of the web is the closest thing we have to a time machine for broken links.",
+  "category": "culture",
+  "tags": ["archive", "collections", "culture"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#5b8def"
+}

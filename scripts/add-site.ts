@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { CategoriesSchema, SiteSchema, SLUG_RE, type SiteData } from "../src/lib/schema";
+import { captureScreenshot, findBrowser } from "./lib/capture";
 import { optimizePreviews } from "./lib/previews";
 
 /**
@@ -17,11 +18,19 @@ import { optimizePreviews } from "./lib/previews";
  *
  * Any field can be overridden:
  *
- *   pnpm add-site https://example.com --category=code --tags=webgl,3d \
+ *   pnpm add-site https://example.com --category=code --tags="webgl,3d" \
  *     --tagline="…" --description="…" --name="…" --accent=#7dffc4
  *
- * Add `--dry` to see the report without writing anything, or `--no-preview` to
- * skip the OG image.
+ * Add `--dry` to see the report without writing anything, `--capture` to take a
+ * real 1280×960 screenshot with headless Chrome instead of the OG image, or
+ * `--no-preview` to skip the preview entirely.
+ *
+ * For many URLs at once, pass a JSON file:
+ *
+ *   pnpm add-site --from batch.json --capture
+ *
+ * The file is an array of URL strings or of objects with the same override
+ * fields (`url`, `name`, `description`, `category`, `tags`, `capture`, …).
  */
 
 const root = process.cwd();
@@ -760,166 +769,339 @@ function describeError(error: unknown) {
   return messages.filter((message) => message !== "fetch failed").join(" — ") || "Unknown error";
 }
 
-async function main() {
-  const { positional, flags } = parseArgs(process.argv.slice(2));
-  const input = positional[0];
+type ImportOverrides = {
+  name?: string;
+  tagline?: string;
+  description?: string;
+  category?: string;
+  accent?: string;
+  note?: string;
+  tags?: string[];
+  slug?: string;
+  featured?: boolean;
+  /** Set false to leave the preview alone (the capture script fills it in). */
+  preview?: boolean;
+  /** Take a real screenshot instead of the Open Graph image. */
+  capture?: boolean;
+  /** Replace an existing entry / duplicate host instead of failing. */
+  force?: boolean;
+};
 
-  if (!input) {
-    console.error(
-      "\nUsage: pnpm add-site https://example.com [--category=code] [--tags=webgl,3d] [--dry]\n",
-    );
-    process.exit(1);
-  }
+type ImportResult = {
+  slug: string;
+  data: SiteData;
+  notes: string[];
+  needsReview: string[];
+  previewPath?: string;
+  /** How the preview was produced, when one was. */
+  previewMethod?: "capture" | "og";
+};
 
+/**
+ * Reads a site and writes its entry. Throws with a human-readable message when
+ * anything blocks the import, so a batch can carry on with the next URL.
+ */
+async function importSite(
+  input: string,
+  overrides: ImportOverrides = {},
+  options: { quiet?: boolean } = {},
+): Promise<ImportResult> {
   const url = normalizeUrl(input);
+  const host = new URL(url).hostname.replace(/^www\./, "");
   const categories = CategoriesSchema.parse(
     JSON.parse(fs.readFileSync(path.join(root, "content", "categories.json"), "utf8")),
   );
 
-  const duplicate = existingUrls().get(new URL(url).hostname.replace(/^www\./, ""));
-  if (duplicate && flags.force !== true) {
-    console.error(
-      `\n${yellow("!")} ${new URL(url).hostname} is already in the directory as "${duplicate}".\n` +
-        `  Edit content/sites/${duplicate}.json, or pass --force to add a second entry.\n`,
-    );
-    process.exit(1);
+  if (!overrides.force && !overrides.slug) {
+    const duplicate = existingUrls().get(host);
+    if (duplicate) {
+      throw new Error(`${host} is already in the directory as "${duplicate}".`);
+    }
+  } else if (overrides.force) {
+    const duplicate = existingUrls().get(host);
+    if (duplicate && !overrides.slug) {
+      overrides = { ...overrides, slug: duplicate };
+    }
   }
 
-  console.log(`\n${bold("Handpicked · add site")}  ${dim(url)}\n`);
+  const notes: string[] = [];
+  const needsReview: string[] = [];
+  let page: PageMeta | undefined;
+  let data: SiteData;
 
-  let page: PageMeta;
-  try {
+  // When the caller supplies the whole entry there is nothing to guess, so skip
+  // the fetch entirely — imports stop depending on a page that may block bots.
+  const complete =
+    overrides.name &&
+    overrides.tagline &&
+    overrides.description &&
+    overrides.category &&
+    overrides.accent &&
+    overrides.tags &&
+    overrides.tags.length > 0;
+
+  if (complete) {
+    data = {
+      name: overrides.name!,
+      url,
+      tagline: overrides.tagline!,
+      description: overrides.description!,
+      category: overrides.category!,
+      tags: overrides.tags!,
+      featured: overrides.featured ?? false,
+      addedAt: today(),
+      accent: overrides.accent!,
+      ...(overrides.note ? { note: overrides.note } : {}),
+    };
+  } else {
     page = await fetchPage(url);
-  } catch (error) {
-    console.error(`${red("✗")} Could not read that page: ${describeError(error)}`);
-    console.error("  Some sites block bots. Add it by hand with pnpm new instead.\n");
-    process.exit(1);
+    const suggestion = deriveSuggestion(page, categories, readVocabulary(), {});
+    data = suggestion.data;
+    notes.push(...suggestion.notes);
+    needsReview.push(...suggestion.needsReview);
+
+    if (overrides.name) data.name = overrides.name;
+    if (overrides.tagline) data.tagline = overrides.tagline;
+    if (overrides.description) data.description = overrides.description;
+    if (overrides.category) data.category = overrides.category;
+    if (overrides.accent) data.accent = overrides.accent;
+    if (overrides.note) data.note = overrides.note;
+    if (overrides.tags && overrides.tags.length > 0) data.tags = overrides.tags;
+    if (overrides.featured) data.featured = true;
   }
 
-  const suggestion = deriveSuggestion(page, categories, readVocabulary(), flags);
-  const data = suggestion.data;
-
-  // Overrides ---------------------------------------------------------------
-  if (typeof flags.name === "string") data.name = flags.name;
-  if (typeof flags.tagline === "string") data.tagline = flags.tagline;
-  if (typeof flags.description === "string") data.description = flags.description;
-  if (typeof flags.category === "string") data.category = flags.category;
-  if (typeof flags.accent === "string") data.accent = flags.accent;
-  if (typeof flags.note === "string") data.note = flags.note;
-  if (flags.featured === true) data.featured = true;
-  if (typeof flags.tags === "string") {
-    data.tags = flags.tags
-      .split(",")
-      .map((tag) => slugify(tag.trim()))
-      .filter(Boolean);
-  }
-
-  // The schema needs 60–320 characters. If the page had nothing usable and no
-  // override was given, stop with the page's own copy so a human can rewrite it.
   if (data.description.length < 60) {
-    console.error(
-      `${red("✗")} Not enough copy on the page to write a description (${data.description.length} characters).`,
+    throw new Error(
+      `not enough copy on the page for a description (${data.description.length} characters).\n` +
+        `    Pass one with --description="Two clear sentences about the site."\n` +
+        `    Page offered: ${page?.title ?? "—"}${data.tagline ? ` — ${data.tagline}` : ""}`,
     );
-    console.error(`  Pass one yourself: --description="Two clear sentences about the site."`);
-    console.error(
-      `\n  What the page did offer:\n${rows([
-        ["title", page.title ?? "—"],
-        ["tagline", data.tagline || "—"],
-        ["description", data.description || "—"],
-      ])}\n`,
-    );
-    process.exit(1);
   }
 
-  const slug = slugify(typeof flags.slug === "string" ? flags.slug : data.name);
+  const slug = slugify(overrides.slug ?? data.name);
   if (!SLUG_RE.test(slug)) {
-    console.error(`${red("✗")} Could not derive a valid slug from "${data.name}". Use --slug.`);
-    process.exit(1);
+    throw new Error(`could not derive a valid slug from "${data.name}". Use --slug.`);
   }
 
   const target = path.join(sitesDir, `${slug}.json`);
-  if (fs.existsSync(target) && flags.force !== true) {
-    console.error(`${red("✗")} content/sites/${slug}.json already exists. Use --force to replace.`);
-    process.exit(1);
+  if (fs.existsSync(target) && !overrides.force) {
+    throw new Error(`content/sites/${slug}.json already exists. Use --force to replace.`);
   }
 
   const parsed = SiteSchema.safeParse(data);
   if (!parsed.success) {
-    console.error(`\n${red("✗")} The entry is not valid yet:\n`);
-    for (const issue of parsed.error.issues) {
-      console.error(`  ${issue.path.map(String).join(".") || "(root)"}: ${issue.message}`);
-    }
-    console.error(yellow("\n  Override the flagged field, then run the command again.\n"));
-    process.exit(1);
+    const issues = parsed.error.issues
+      .map((issue) => `${issue.path.map(String).join(".") || "(root)"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`the entry is not valid yet — ${issues}`);
   }
 
-  // Preview -----------------------------------------------------------------
-  const previewUrl = page.meta["og:image"] ?? page.meta["twitter:image"];
-  const absolutePreview = previewUrl ? new URL(previewUrl, page.finalUrl).toString() : undefined;
-  let previewReport = "skipped (--no-preview)";
   let previewPath: string | undefined;
+  let previewMethod: "capture" | "og" | undefined;
+  if (overrides.preview !== false) {
+    // A real screenshot beats an Open Graph card, so try it first when asked.
+    if (overrides.capture) {
+      const shot = await captureScreenshot(url, path.join(previewsDir, `${slug}.png`));
+      if (shot.ok) {
+        previewPath = path.relative(root, shot.file);
+        previewMethod = "capture";
+      }
+    }
 
-  if (flags["no-preview"] !== true) {
-    if (!absolutePreview) {
-      previewReport = `${yellow("none")} — no og:image, the card will show the monogram`;
-      suggestion.needsReview.push("preview");
-    } else if (flags.dry === true) {
-      previewReport = `${dim("would fetch")} ${absolutePreview}`;
-    } else {
-      try {
-        const downloaded = await downloadPreview(absolutePreview, slug);
-        previewPath = downloaded.file;
-        previewReport = `${green("✓")} ${downloaded.file} ${dim(`${Math.round(downloaded.bytes / 1024)} KB`)}`;
-      } catch (error) {
-        previewReport = `${yellow("failed")} — ${error instanceof Error ? error.message : error}`;
-        suggestion.needsReview.push("preview");
+    if (!previewPath) {
+      const previewUrl = page && (page.meta["og:image"] ?? page.meta["twitter:image"]);
+      if (previewUrl && page) {
+        try {
+          const downloaded = await downloadPreview(
+            new URL(previewUrl, page.finalUrl).toString(),
+            slug,
+          );
+          previewPath = downloaded.file;
+          previewMethod = "og";
+        } catch {
+          needsReview.push("preview");
+        }
+      } else {
+        needsReview.push("preview");
       }
     }
   }
 
-  // Report ------------------------------------------------------------------
-  console.log(
-    rows([
-      ["name", data.name],
-      ["tagline", data.tagline],
-      ["description", data.description],
-      [
-        "category",
-        `${data.category} ${dim(`(${categories.find((c) => c.slug === data.category)?.name ?? "?"})`)}`,
-      ],
-      ["tags", data.tags.map((tag) => `#${tag}`).join(" ")],
-      ["accent", data.accent],
-      ["url", data.url],
-    ]),
-  );
+  fs.writeFileSync(target, `${JSON.stringify(parsed.data, null, 2)}\n`, "utf8");
 
-  if (suggestion.notes.length > 0) {
-    console.log(`\n  ${dim(suggestion.notes.join(" · "))}`);
+  if (previewPath) {
+    await optimizePreviews({ quiet: true });
   }
 
-  console.log(`\n  preview    ${previewReport}`);
+  if (!options.quiet) {
+    console.log(
+      rows([
+        ["name", parsed.data.name],
+        ["tagline", parsed.data.tagline],
+        ["description", parsed.data.description],
+        ["category", parsed.data.category],
+        ["tags", parsed.data.tags.map((tag) => `#${tag}`).join(" ")],
+        ["accent", parsed.data.accent],
+        ["preview", previewPath ? `${previewPath} (${previewMethod})` : "none"],
+      ]),
+    );
+  }
 
-  if (flags.dry === true) {
-    console.log(`\n${yellow("dry run")} — nothing written. Drop --dry to write the entry.\n`);
+  return {
+    slug,
+    data: parsed.data,
+    notes,
+    needsReview,
+    previewPath,
+    previewMethod,
+  };
+}
+
+async function main() {
+  const { positional, flags } = parseArgs(process.argv.slice(2));
+  // Accept both `--from=path` and `--from path`.
+  let from = typeof flags.from === "string" ? flags.from : undefined;
+  if (!from && flags.from === true && positional[0]) {
+    from = positional.shift();
+  }
+  const dry = flags.dry === true;
+
+  if (!positional[0] && !from) {
+    console.error(
+      '\nUsage: pnpm add-site https://example.com [--capture] [--category=code] [--tags="webgl,3d"]\n' +
+        "       pnpm add-site --from batch.json [--capture]\n",
+    );
+    process.exit(1);
+  }
+
+  const flagOverrides: ImportOverrides = {
+    name: typeof flags.name === "string" ? flags.name : undefined,
+    tagline: typeof flags.tagline === "string" ? flags.tagline : undefined,
+    description: typeof flags.description === "string" ? flags.description : undefined,
+    category: typeof flags.category === "string" ? flags.category : undefined,
+    accent: typeof flags.accent === "string" ? flags.accent : undefined,
+    note: typeof flags.note === "string" ? flags.note : undefined,
+    slug: typeof flags.slug === "string" ? flags.slug : undefined,
+    tags:
+      typeof flags.tags === "string"
+        ? flags.tags
+            .split(",")
+            .map((tag) => slugify(tag.trim()))
+            .filter(Boolean)
+        : undefined,
+    featured: flags.featured === true,
+    preview: flags["no-preview"] === true ? false : undefined,
+    capture: flags.capture === true,
+    force: flags.force === true,
+  };
+
+  // Batch: a JSON file of URLs, or of objects with the same override fields.
+  if (from) {
+    const entries = JSON.parse(fs.readFileSync(from, "utf8")) as Array<
+      string | Record<string, unknown>
+    >;
+    if (!Array.isArray(entries)) {
+      console.error(`${red("✗")} ${from} must contain a JSON array.`);
+      process.exit(1);
+    }
+
+    console.log(`\n${bold("Handpicked · add sites")}  ${dim(`${entries.length} from ${from}`)}\n`);
+
+    const failed: Array<{ url: string; reason: string }> = [];
+    let added = 0;
+    let captured = 0;
+
+    for (const entry of entries) {
+      const item = typeof entry === "string" ? { url: entry } : entry;
+      const { url, ...rest } = item as Record<string, unknown> & { url?: string };
+      if (!url) {
+        failed.push({ url: "(missing url)", reason: "no url field" });
+        continue;
+      }
+
+      const overrides: ImportOverrides = {
+        ...flagOverrides,
+        ...Object.fromEntries(
+          Object.entries(rest).filter(([, value]) => value !== undefined && value !== null),
+        ),
+      };
+
+      try {
+        const result = await importSite(url, overrides, { quiet: true });
+        added += 1;
+        if (result.previewMethod === "capture") captured += 1;
+        const mark =
+          result.previewMethod === "capture" ? green("◉") : result.previewPath ? "●" : "○";
+        console.log(
+          `${green("✓")} ${mark} ${result.slug.padEnd(26)} ${dim(result.data.tags.map((tag) => `#${tag}`).join(" "))}`,
+        );
+      } catch (error) {
+        failed.push({ url, reason: describeError(error).replace(/\n\s*/g, " ") });
+        console.log(`${red("✗")} ${url} — ${describeError(error).split("\n")[0]}`);
+      }
+    }
+
+    console.log(`\n${added} added (${captured} screenshotted), ${failed.length} skipped.`);
+    if (failed.length > 0) {
+      console.log(`\n${yellow("Skipped:")}`);
+      for (const item of failed) {
+        console.log(`  ${item.url} — ${item.reason}`);
+      }
+    }
+    console.log("");
     return;
   }
 
-  fs.writeFileSync(target, `${JSON.stringify(parsed.data, null, 2)}\n`, "utf8");
-  console.log(`\n  ${green("✓")} content/sites/${slug}.json`);
+  // Single URL.
+  const input = positional[0];
+  console.log(`\n${bold("Handpicked · add site")}  ${dim(input)}\n`);
 
-  if (previewPath) {
-    const result = await optimizePreviews({ quiet: true });
-    if (result.converted > 0) {
-      console.log(`  ${green("✓")} public/previews/${slug}.webp ${dim("(optimised)")}`);
+  if (dry) {
+    const url = normalizeUrl(input);
+    const page = await fetchPage(url);
+    const categories = CategoriesSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(root, "content", "categories.json"), "utf8")),
+    );
+    const suggestion = deriveSuggestion(page, categories, readVocabulary(), {});
+    const data = { ...suggestion.data, ...flagOverrides } as SiteData;
+    console.log(
+      rows([
+        ["name", data.name],
+        ["tagline", data.tagline],
+        ["description", `${data.description} ${dim(`(${data.description.length})`)}`],
+        ["category", data.category],
+        ["tags", (data.tags ?? []).map((tag: string) => `#${tag}`).join(" ")],
+        ["accent", data.accent],
+        ["url", data.url],
+      ]),
+    );
+    const previewUrl = page.meta["og:image"] ?? page.meta["twitter:image"];
+    const previewPlan =
+      flags.capture === true
+        ? `${dim("screenshot via")} ${findBrowser() ?? "no browser found"}`
+        : `${dim("would fetch")} ${previewUrl ?? "none — monogram"}`;
+    console.log(`\n  preview    ${previewPlan}`);
+    if (suggestion.notes.length > 0) {
+      console.log(`\n  ${dim(suggestion.notes.join(" · "))}`);
     }
+    console.log(`\n${yellow("dry run")} — nothing written.\n`);
+    return;
   }
 
-  if (suggestion.needsReview.length > 0) {
-    const unique = [...new Set(suggestion.needsReview)];
-    console.log(`\n${yellow("!")} Review before committing: ${unique.join(", ")}`);
+  try {
+    const result = await importSite(input, flagOverrides);
+    const unique = [...new Set(result.needsReview)];
+    if (unique.length > 0) {
+      console.log(`\n${yellow("!")} Review before committing: ${unique.join(", ")}`);
+    }
+    console.log(
+      `\n  Next: ${dim(`pnpm validate && pnpm dev`)} — then open /sites/${result.slug}\n`,
+    );
+  } catch (error) {
+    console.error(`\n${red("✗")} ${describeError(error)}`);
+    console.error(`  Some sites block bots — add those by hand with ${dim("pnpm new")}.\n`);
+    process.exit(1);
   }
-
-  console.log(`\n  Next: ${dim("pnpm validate && pnpm dev")} — then open /sites/${slug}\n`);
 }
 
 main().catch((error) => {

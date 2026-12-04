@@ -1,0 +1,11 @@
+{
+  "name": "Can I Use",
+  "url": "https://caniuse.com",
+  "tagline": "Browser support, measured against real usage.",
+  "description": "Look up any HTML, CSS or JavaScript feature and see which browsers support it, how far back, and what share of real visitors that covers. The check you run before shipping anything near the edge of the platform.",
+  "category": "code",
+  "tags": ["research", "education"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#6bb536"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Excalidraw",
+  "url": "https://excalidraw.com",
+  "tagline": "A whiteboard that draws like a sketchbook.",
+  "description": "Sketch flowcharts and diagrams with a deliberately hand-drawn line, then share the whole board as one link. Infinite canvas, rough-edged shapes, and nothing between you and the first stroke but a URL.",
+  "category": "design",
+  "tags": ["interactive", "design"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#6965db"
+}

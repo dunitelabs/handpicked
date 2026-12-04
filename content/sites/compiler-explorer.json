@@ -1,0 +1,11 @@
+{
+  "name": "Compiler Explorer",
+  "url": "https://godbolt.org",
+  "tagline": "See the assembly your code really compiles to.",
+  "description": "Paste a function, pick a compiler and a target, and the generated assembly appears beside it, colour-matched line by line. Dozens of languages and versions make it the fastest way to settle an argument about performance.",
+  "category": "code",
+  "tags": ["education", "research"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#4b8bf5"
+}

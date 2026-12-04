@@ -1,0 +1,11 @@
+{
+  "name": "100,000 Stars",
+  "url": "https://stars.chromeexperiments.com",
+  "tagline": "Fly out from the Sun through our stellar neighbourhood.",
+  "description": "Start at the Sun and pull back until the nearest stars drift past, all mapped from real astronomical data. Hover a point for its name and keep going until the galaxy thins into a smudge of light.",
+  "category": "science",
+  "tags": ["space", "3d", "simulation"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#ffd166"
+}

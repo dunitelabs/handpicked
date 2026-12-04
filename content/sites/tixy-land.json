@@ -1,0 +1,11 @@
+{
+  "name": "tixy.land",
+  "url": "https://tixy.land",
+  "tagline": "A grid of dots, and one tiny function.",
+  "description": "Sixteen by sixteen points wait for a single line of code that decides how each one moves, and every keystroke repaints the field at once. A minimalist playground for generative art that runs on a phone.",
+  "category": "experiments",
+  "tags": ["minimalism", "graphics", "interactive"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#9f8cff"
+}

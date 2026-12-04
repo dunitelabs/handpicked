@@ -1,0 +1,11 @@
+{
+  "name": "Stellarium Web",
+  "url": "https://stellarium-web.org",
+  "tagline": "A planetarium that knows tonight's sky.",
+  "description": "Tell it where you are and it draws the real sky overhead, constellations and all. Search for a planet or a named star, wind the clock forward a few hours, and watch the heavens turn without leaving your chair.",
+  "category": "science",
+  "tags": ["space", "simulation"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#5c7cfa"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Standard Ebooks",
+  "url": "https://standardebooks.org",
+  "tagline": "Public-domain books, typeset with care.",
+  "description": "Volunteers take the classics, fix the old scans, standardise the metadata and give every page modern typography, then release the lot free and unencumbered. Download once and keep the book for good.",
+  "category": "reading",
+  "tags": ["literature", "collections", "typography"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#b08968"
+}

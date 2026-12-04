@@ -1,0 +1,11 @@
+{
+  "name": "regex101",
+  "url": "https://regex101.com",
+  "tagline": "Build a regex and watch it explain itself.",
+  "description": "Type a pattern and a sample, and each part is broken down in plain English as the matches light up live. Switch between JavaScript, PCRE, Python, Go and more, then keep a shareable permalink of the result.",
+  "category": "code",
+  "tags": ["education", "interactive"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#00c853"
+}

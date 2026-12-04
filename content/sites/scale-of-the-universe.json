@@ -1,0 +1,11 @@
+{
+  "name": "Scale of the Universe",
+  "url": "https://scaleofuniverse.com",
+  "tagline": "One slide from the Planck length to the cosmos.",
+  "description": "A single continuous zoom that runs from quantum foam at one end to the observable universe at the other, with every stop labelled and sized. The Flash-era classic, rebuilt to run in a plain browser tab.",
+  "category": "science",
+  "tags": ["science", "education", "interactive"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#7aa2ff"
+}

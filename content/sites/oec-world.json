@@ -1,0 +1,11 @@
+{
+  "name": "The Observatory of Economic Complexity",
+  "url": "https://oec.world",
+  "tagline": "What every country makes, buys and sells.",
+  "description": "Click a country and its exports unfold as a colour-coded treemap, from Chile's copper to Japan's cars, with the trade routes that tie them together. Decades of import and export data made navigable in a few clicks.",
+  "category": "data",
+  "tags": ["data-viz", "open-data", "world"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#2bb3a3"
+}

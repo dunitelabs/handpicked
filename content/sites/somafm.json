@@ -1,0 +1,11 @@
+{
+  "name": "SomaFM",
+  "url": "https://somafm.com",
+  "tagline": "Listener-supported radio with no ads, ever.",
+  "description": "A set of hand-curated, commercial-free channels drifting from ambient to downtempo and beyond, broadcast since 2000. Pick a station, press play, and leave it running all day without a single interruption.",
+  "category": "music",
+  "tags": ["radio", "ambient"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#e0455a"
+}

@@ -54,6 +54,9 @@ Review what it prints; anything can be overridden with `--category`, `--tags`
 `--description`, `--accent`, or `--slug`. Use `--dry` to preview without writing.
 If the site blocks bots, `pnpm new` asks for the fields instead.
 
+Add `--capture` to take a real 1280×960 screenshot with your local headless
+Chrome or Edge instead of the OG image — best for canvas and 3D pages.
+
 ### 3. Fill in the fields
 
 ```json

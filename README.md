@@ -140,6 +140,12 @@ To add a site to the repository directly:
 3. Run `pnpm validate` and `pnpm dev`.
 4. Open a pull request.
 
+Pass `--capture` to take a real 1280×960 screenshot with the local headless
+Chrome or Edge instead of using the site's OG image — much better for canvas and
+3D pages. To import several sites at once, put them in a JSON array (URL strings,
+or objects with the same override fields) and run
+`pnpm add-site --from batch.json --capture`.
+
 If a site blocks bots or has no usable copy, `pnpm new` walks you through the same
 fields by hand.
 
@@ -177,21 +183,21 @@ The JSON file name becomes the URL slug, so `the-pudding.json` is served at
 
 ## Scripts
 
-| Command                  | What it does                                           |
-| ------------------------ | ------------------------------------------------------ |
-| `pnpm dev`               | Start the dev server with Turbopack.                   |
-| `pnpm build`             | Production build (all content pages pre-rendered).     |
-| `pnpm start`             | Serve the production build.                            |
-| `pnpm validate`          | Validate categories and every site JSON file with Zod. |
-| `pnpm new`               | Interactively scaffold a new site JSON file.           |
-| `pnpm add-site <url>`    | Import a site from its URL: metadata, tags, preview.   |
-| `pnpm check:links`       | Check outbound links; fails only on 404/410.           |
-| `pnpm previews:optimize` | Convert preview images to compressed WebP.             |
-| `pnpm lint`              | Run ESLint.                                            |
-| `pnpm typecheck`         | Run `tsc --noEmit`.                                    |
-| `pnpm format`            | Format with Prettier + Tailwind class sorting.         |
-| `pnpm format:check`      | Verify formatting without writing.                     |
-| `pnpm verify`            | Validate, format-check, lint, typecheck, and build.    |
+| Command                  | What it does                                                  |
+| ------------------------ | ------------------------------------------------------------- |
+| `pnpm dev`               | Start the dev server with Turbopack.                          |
+| `pnpm build`             | Production build (all content pages pre-rendered).            |
+| `pnpm start`             | Serve the production build.                                   |
+| `pnpm validate`          | Validate categories and every site JSON file with Zod.        |
+| `pnpm new`               | Interactively scaffold a new site JSON file.                  |
+| `pnpm add-site <url>`    | Import a site (or a `--from` batch); `--capture` screenshots. |
+| `pnpm check:links`       | Check outbound links; fails only on 404/410.                  |
+| `pnpm previews:optimize` | Convert preview images to compressed WebP.                    |
+| `pnpm lint`              | Run ESLint.                                                   |
+| `pnpm typecheck`         | Run `tsc --noEmit`.                                           |
+| `pnpm format`            | Format with Prettier + Tailwind class sorting.                |
+| `pnpm format:check`      | Verify formatting without writing.                            |
+| `pnpm verify`            | Validate, format-check, lint, typecheck, and build.           |
 
 ## How previews work
 
@@ -203,6 +209,12 @@ needed. Supported extensions are `.webp` (preferred), `.avif`, `.jpg`, `.jpeg`, 
 Run `pnpm previews:optimize` after adding an image: it crops to 4:3, converts to
 WebP at quality 80, and deletes the source — usually about 40% smaller than the
 equivalent JPEG with no visible difference.
+
+Most of the time you do not need to do any of that by hand:
+`pnpm add-site <url> --capture` drives the local headless Chrome or Edge over the
+DevTools protocol, grabs a 1280×960 frame after the page has painted, and runs it
+through the same optimiser. It is the right choice for canvas, WebGL and 3D pages,
+which never produce a usable Open Graph image.
 
 An explicit `preview` field on a site always wins, so you can point at a
 differently named file or a remote `https://` URL. When a site has no preview, the

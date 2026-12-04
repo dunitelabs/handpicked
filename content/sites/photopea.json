@@ -1,0 +1,11 @@
+{
+  "name": "Photopea",
+  "url": "https://www.photopea.com",
+  "tagline": "A full image editor that opens in a tab.",
+  "description": "Open PSD, Sketch, XCF and RAW files in the browser and edit them with real layers, masks, filters and a Photoshop-shaped toolbar. No install, no account, and it runs on anything that can display a web page.",
+  "category": "design",
+  "tags": ["photography", "interactive"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#3aa0ff"
+}

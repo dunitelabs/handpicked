@@ -1,0 +1,11 @@
+{
+  "name": "Coolors",
+  "url": "https://coolors.co",
+  "tagline": "Hit the spacebar until a palette clicks.",
+  "description": "Generate five-colour palettes one spacebar at a time, lock the swatches you like and reroll the rest. Copy a hex, export the scheme, or borrow a set from the community feed when you are stuck.",
+  "category": "design",
+  "tags": ["design", "inspiration"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#0057ff"
+}

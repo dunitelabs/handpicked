@@ -1,0 +1,11 @@
+{
+  "name": "Web Design Museum",
+  "url": "https://webdesignmuseum.org",
+  "tagline": "The web, exactly as you remember it.",
+  "description": "Screenshots of sites, apps and Flash experiments from 1991 onward, filed by year and collection. Look up the homepage of a company from the year you first went online and see how much has quietly changed.",
+  "category": "culture",
+  "tags": ["archive", "retro", "culture"],
+  "featured": false,
+  "addedAt": "2026-12-04",
+  "accent": "#ff8c42"
+}
