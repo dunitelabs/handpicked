@@ -132,10 +132,16 @@ rather paste the object.
 
 To add a site to the repository directly:
 
-1. Create `content/sites/<slug>.json` (or run `pnpm new`).
-2. Fill in the fields below.
+1. Run `pnpm add-site https://example.com` — it reads the page's Open Graph and
+   meta tags, guesses a category and tags from the existing vocabulary, pulls the
+   OG image into `public/previews/`, optimises it, and writes the JSON.
+2. Review the report it prints. Any field can be overridden inline:
+   `pnpm add-site https://example.com --category=code --tags="webgl,3d" --tagline="…"`.
 3. Run `pnpm validate` and `pnpm dev`.
 4. Open a pull request.
+
+If a site blocks bots or has no usable copy, `pnpm new` walks you through the same
+fields by hand.
 
 ```json
 {
@@ -178,6 +184,7 @@ The JSON file name becomes the URL slug, so `the-pudding.json` is served at
 | `pnpm start`             | Serve the production build.                            |
 | `pnpm validate`          | Validate categories and every site JSON file with Zod. |
 | `pnpm new`               | Interactively scaffold a new site JSON file.           |
+| `pnpm add-site <url>`    | Import a site from its URL: metadata, tags, preview.   |
 | `pnpm check:links`       | Check outbound links; fails only on 404/410.           |
 | `pnpm previews:optimize` | Convert preview images to compressed WebP.             |
 | `pnpm lint`              | Run ESLint.                                            |

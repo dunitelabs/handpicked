@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-content.ts",
     "new": "tsx scripts/new-site.ts",
+    "add-site": "tsx scripts/add-site.ts",
     "check:links": "tsx scripts/check-links.ts",
     "previews:optimize": "tsx scripts/optimize-previews.ts",
     "format": "prettier --write .",

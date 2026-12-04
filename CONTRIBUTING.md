@@ -43,12 +43,16 @@ Then either copy an existing file in `content/sites/` or run:
 
 ```bash
 pnpm install
-pnpm new
+pnpm add-site https://example.com
 ```
 
-The interactive script asks for the fields and writes
-`content/sites/<slug>.json`. The file name becomes the URL slug, so it must be
-lowercase kebab-case and unique.
+`add-site` fetches the page, reads its Open Graph tags, guesses a category and
+tags from the existing vocabulary, downloads the OG image into
+`public/previews/` (optimised to WebP), and writes `content/sites/<slug>.json`.
+Review what it prints; anything can be overridden with `--category`, `--tags`
+(quote comma-separated lists so the shell does not split them), `--tagline`,
+`--description`, `--accent`, or `--slug`. Use `--dry` to preview without writing.
+If the site blocks bots, `pnpm new` asks for the fields instead.
 
 ### 3. Fill in the fields
 
