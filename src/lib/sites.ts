@@ -5,6 +5,10 @@ import { CategoriesSchema, SiteSchema, type Category, type Site } from "./schema
 
 const contentDir = path.join(process.cwd(), "content");
 const sitesDir = path.join(contentDir, "sites");
+const previewsDir = path.join(process.cwd(), "public", "previews");
+
+/** Extensions checked, in order, for a slug-named preview image. */
+const PREVIEW_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"] as const;
 
 type Content = {
   sites: Site[];
@@ -16,6 +20,20 @@ let cached: Content | null = null;
 
 function readJson<T>(filePath: string): T {
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
+}
+
+/**
+ * Previews are manual: drop `public/previews/<slug>.<ext>` and it is picked up
+ * with no JSON change. An explicit `preview` field in the site JSON still wins,
+ * so a remote URL or a differently named file can be used when needed.
+ */
+function findLocalPreview(slug: string): string | undefined {
+  for (const extension of PREVIEW_EXTENSIONS) {
+    if (fs.existsSync(path.join(previewsDir, `${slug}${extension}`))) {
+      return `/previews/${slug}${extension}`;
+    }
+  }
+  return undefined;
 }
 
 function loadContent(): Content {
@@ -31,7 +49,7 @@ function loadContent(): Content {
     .map((file) => {
       const slug = file.replace(/\.json$/, "");
       const parsed = SiteSchema.parse(readJson(path.join(sitesDir, file)));
-      return { ...parsed, slug } satisfies Site;
+      return { ...parsed, preview: parsed.preview ?? findLocalPreview(slug), slug } satisfies Site;
     })
     // Newest first. Deterministic tiebreaker keeps builds stable.
     .sort((a, b) =>

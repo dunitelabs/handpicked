@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contribute a site",
   description:
-    "Add a site to Handpicked with a pull request. One JSON file, a short description, and a live screenshot. Here is the full guide.",
+    "Add a site to Handpicked with a pull request. One JSON file, a short description, and a preview image. Here is the full guide.",
   path: "/contribute",
 });
 
@@ -39,7 +39,8 @@ const fields = [
   {
     name: "preview",
     required: false,
-    notes: "A local path like /previews/name.jpg, used to override the live screenshot.",
+    notes:
+      "Optional. A local /previews/name.jpg or https:// URL; overrides the slug-matched image.",
   },
 ];
 
@@ -218,12 +219,13 @@ pnpm dev`}</code>
       </section>
 
       <section className="prose-page mt-16 max-w-2xl">
-        <h2>Screenshots</h2>
+        <h2>Preview image</h2>
         <p>
-          You do not need to upload an image. Cards use a live screenshot service, with a
-          typographic fallback if a site blocks it. If a preview is consistently wrong, add a{" "}
-          <code>preview</code> field pointing at a local file (for example{" "}
-          <code>/previews/my-site.jpg</code>) and commit the image to <code>public/previews/</code>.
+          Add a 4:3 image named after the site in <code>public/previews/</code> — for example{" "}
+          <code>public/previews/my-site.jpg</code> — and it is matched to{" "}
+          <code>content/sites/my-site.json</code> automatically. A site without an image shows a
+          typographic monogram, so nothing looks broken. To use another file name or a remote URL,
+          set the optional <code>preview</code> field instead.
         </p>
 
         <h2>Review</h2>

@@ -198,9 +198,11 @@ export default async function SitePage({ params }: SitePageProps) {
             </div>
             <div>
               <dt className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
-                Screenshot
+                Preview
               </dt>
-              <dd className="mt-1.5 text-paper">Live preview</dd>
+              <dd className="mt-1.5 text-paper">
+                {sources.length > 0 ? "Curated preview" : "Not captured yet"}
+              </dd>
             </div>
           </dl>
         </div>
@@ -213,7 +215,7 @@ export default async function SitePage({ params }: SitePageProps) {
                   sources={sources}
                   name={site.name}
                   accent={site.accent}
-                  alt={`${site.name} homepage screenshot`}
+                  alt={`${site.name} homepage preview`}
                   priority
                 />
                 <div className="browser-bar absolute inset-x-0 top-0 z-10" aria-hidden="true">
@@ -225,7 +227,9 @@ export default async function SitePage({ params }: SitePageProps) {
               </div>
             </div>
             <p className="mt-3 text-center text-xs text-muted">
-              Live screenshot, captured on the fly. It may lag the real site by a little.
+              {sources.length > 0
+                ? "A still preview of the site, shown for identification."
+                : "A preview has not been captured for this site yet."}
             </p>
           </div>
         </div>

@@ -4,7 +4,7 @@
 
 **A curated, open-source gallery of the internet's best sites.**
 
-Live screenshots · short descriptions · one JSON file per entry
+Hand-picked previews · short descriptions · one JSON file per entry
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
@@ -24,7 +24,7 @@ Handpicked is a curated directory of websites that are worth your attention:
 playable portfolios, data essays, live radio globes, shader playgrounds, and other
 things that make the browser feel bigger.
 
-Every entry gets a live screenshot, a short description, a category, and a set of
+Every entry gets a preview image, a short description, a category, and a set of
 tags. The whole collection is stored as JSON in this repository, which means it is
 reviewable, versioned, and open to anyone with a pull request.
 
@@ -36,11 +36,12 @@ analytics are opt-in: nothing non-essential loads until a visitor consents.
 
 - **Static-first and fast.** Every site, category, and tag page is pre-rendered with
   `generateStaticParams`. The only client-side JavaScript is search, filtering, and
-  the screenshot fallback chain.
+  the preview fallback chain.
 - **SEO built in, not bolted on.** Canonical URLs, per-page Open Graph metadata,
   generated OG images, JSON-LD, `sitemap.xml`, `robots.txt`, RSS, and a PWA manifest.
-- **Live screenshots with graceful failure.** Cards try two screenshot services,
-  then fall back to an accent-tinted monogram instead of a broken image.
+- **Hand-picked previews with graceful fallback.** Drop an image in
+  `public/previews/` and it is matched by slug; a site without one shows an
+  accent-tinted monogram instead of a broken image.
 - **One file per site.** Contributor pull requests never conflict over a shared
   `data.ts` file. A Zod schema validates every entry in CI.
 - **Privacy-first by default.** A small, dependency-free consent banner gates
@@ -91,7 +92,7 @@ Open [http://localhost:3000](http://localhost:3000).
 │     ├─ bruno-simon.json      # one file per site; the file name is the slug
 │     └─ …
 ├─ public/
-│  └─ previews/                # optional pinned screenshots
+│  └─ previews/                # preview images, named by site slug
 ├─ scripts/
 │  ├─ validate-content.ts      # pnpm validate
 │  ├─ new-site.ts              # pnpm new
@@ -151,19 +152,19 @@ To add a site to the repository directly:
 }
 ```
 
-| Field         | Required | Notes                                                                    |
-| ------------- | :------: | ------------------------------------------------------------------------ |
-| `name`        |   Yes    | 2–60 characters.                                                         |
-| `url`         |   Yes    | Must be `https://`.                                                      |
-| `tagline`     |   Yes    | 8–90 characters, one line.                                               |
-| `description` |   Yes    | 60–320 characters, two clear sentences.                                  |
-| `note`        |    No    | 20–400 characters. A curator's tip, not a second description.            |
-| `category`    |   Yes    | A slug from `content/categories.json`.                                   |
-| `tags`        |   Yes    | 1–6 lowercase kebab-case tags, no duplicates.                            |
-| `featured`    |    No    | Boolean, defaults to `false`.                                            |
-| `addedAt`     |   Yes    | ISO date (`YYYY-MM-DD`).                                                 |
-| `accent`      |   Yes    | 6-digit hex color used for the card glow and fallback.                   |
-| `preview`     |    No    | Local path such as `/previews/site.jpg` to override the live screenshot. |
+| Field         | Required | Notes                                                                              |
+| ------------- | :------: | ---------------------------------------------------------------------------------- |
+| `name`        |   Yes    | 2–60 characters.                                                                   |
+| `url`         |   Yes    | Must be `https://`.                                                                |
+| `tagline`     |   Yes    | 8–90 characters, one line.                                                         |
+| `description` |   Yes    | 60–320 characters, two clear sentences.                                            |
+| `note`        |    No    | 20–400 characters. A curator's tip, not a second description.                      |
+| `category`    |   Yes    | A slug from `content/categories.json`.                                             |
+| `tags`        |   Yes    | 1–6 lowercase kebab-case tags, no duplicates.                                      |
+| `featured`    |    No    | Boolean, defaults to `false`.                                                      |
+| `addedAt`     |   Yes    | ISO date (`YYYY-MM-DD`).                                                           |
+| `accent`      |   Yes    | 6-digit hex color used for the card glow and fallback.                             |
+| `preview`     |    No    | Local `/previews/site.jpg` or an `https://` URL; overrides the slug-matched image. |
 
 The JSON file name becomes the URL slug, so `the-pudding.json` is served at
 `/sites/the-pudding`.
@@ -184,13 +185,20 @@ The JSON file name becomes the URL slug, so `the-pudding.json` is served at
 | `pnpm format:check` | Verify formatting without writing.                     |
 | `pnpm verify`       | Validate, format-check, lint, typecheck, and build.    |
 
-## How screenshots work
+## How previews work
 
-Cards request a screenshot from [thum.io](https://thum.io), then fall back to
-WordPress mShots. Each source gets 20 seconds. If both fail, the card keeps a
-typographic monogram tinted with the site's `accent` color. Nothing looks broken.
+Previews are added by hand. Drop an image at `public/previews/<slug>.jpg` and the
+loader matches it to `content/sites/<slug>.json` automatically — no JSON change
+needed. Supported extensions are `.jpg`, `.jpeg`, `.png`, `.webp`, and `.avif`.
 
-To pin a preview, add an image to `public/previews/` and set `preview` in the JSON.
+An explicit `preview` field on a site always wins, so you can point at a
+differently named file or a remote `https://` URL. When a site has no preview, the
+card shows a typographic monogram tinted with the site's `accent` color instead of
+a broken image.
+
+If you would rather fall back to a live screenshot service for sites without an
+image, set `PREVIEW_REMOTE_FALLBACK=true`. It is off by default because the free
+services return placeholders for JavaScript-heavy sites.
 See [`public/previews/README.md`](public/previews/README.md).
 
 ## SEO notes
@@ -219,6 +227,8 @@ See [`public/previews/README.md`](public/previews/README.md).
 | Header/footer navigation             | `src/lib/config.ts`                       |
 | Advertising                          | `src/lib/ads.ts` (or `.env.local`)        |
 | Site submissions                     | `src/lib/submission.ts` (or `.env.local`) |
+| Preview images                       | `public/previews/` (named by site slug)   |
+| Preview fallback                     | `.env.local` (`PREVIEW_REMOTE_FALLBACK`)  |
 | Site URL and repo URL                | `.env.local`                              |
 
 Set these before deploying:
@@ -242,6 +252,9 @@ NEXT_PUBLIC_ADSENSE_SLOT=0000000000
 SUBMISSION_WEBHOOK_URL=
 RESEND_API_KEY=
 SUBMISSION_EMAIL=
+
+# Preview images (optional; manual previews are the default)
+# PREVIEW_REMOTE_FALLBACK=true
 ```
 
 `NEXT_PUBLIC_SITE_URL` powers canonical URLs, Open Graph URLs, the sitemap, and
@@ -270,9 +283,9 @@ Ads never influence which sites are listed or how they are described.
 A directory built from other people's websites needs clear rules, so they ship
 with the project:
 
-- **`/legal`** — content and copyright policy: screenshots are third-party
-  previews, names are used referentially, there is no affiliation or endorsement,
-  and removal is always available.
+- **`/legal`** — content and copyright policy: preview images and names are used
+  referentially, there is no affiliation or endorsement, and removal is always
+  available.
 - **`/privacy`** — a Privacy & Cookie Policy covering server logs, consent,
   advertising partners (Google/AdSense and the DoubleClick cookie), GDPR and
   CCPA/CPRA rights, and how to opt out.
@@ -328,8 +341,8 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 [MIT](LICENSE) © 2026 Dunite Labs.
 
-Screenshots and site names belong to their respective owners and are used here for
-identification and commentary. If you own a site listed here and want it removed or
-changed, open a [removal request](.github/ISSUE_TEMPLATE/removal-request.yml), email
+Preview images and site names belong to their respective owners and are used here
+for identification and commentary. If you own a site listed here and want it
+removed or changed, open a [removal request](.github/ISSUE_TEMPLATE/removal-request.yml), email
 [hello@dunitelabs.com](mailto:hello@dunitelabs.com), or use the contact details on
 `/legal` — it will be handled promptly and free of charge.

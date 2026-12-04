@@ -42,7 +42,7 @@ export function SiteFooter() {
           <div className="max-w-xs sm:col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              A hand-picked gallery of the internet&apos;s best sites. Live screenshots, short
+              A hand-picked gallery of the internet&apos;s best sites. Curated previews, short
               descriptions, and a careful eye on what gets added next.
             </p>
             <p className="mt-6 font-mono text-[11px] tracking-wider text-muted">
@@ -125,7 +125,7 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-muted">
               <li>Independent — not affiliated with listed sites.</li>
-              <li>Screenshots belong to their owners.</li>
+              <li>Preview images belong to their owners.</li>
               <li>Ads are labeled and consent-gated.</li>
             </ul>
             <div className="mt-5 flex flex-col gap-3">

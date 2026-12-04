@@ -1,5 +1,5 @@
 name: Report a problem
-description: Report a dead link, a broken screenshot, or a bug in the site.
+description: Report a dead link, a broken or missing preview, or a bug in the site.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -9,7 +9,7 @@ body:
       label: What kind of problem is it?
       options:
         - A listed site is dead or has changed
-        - A screenshot is broken or wrong
+        - A preview image is broken or missing
         - A content or typo issue
         - A layout or accessibility bug
         - Something else

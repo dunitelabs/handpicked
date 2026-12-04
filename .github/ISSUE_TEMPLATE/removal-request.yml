@@ -1,5 +1,5 @@
 name: Removal or content request
-description: Ask for a listing (or its screenshot or description) to be changed or removed.
+description: Ask for a listing (or its preview image or description) to be changed or removed.
 title: "[Removal]: "
 labels: ["removal"]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         We want to get this right. If a site you own is listed here and you would like it
-        removed, renamed, re-described, or re-screenshotted, fill this in and we will act on
+        removed, renamed, re-described, or given a new preview, fill this in and we will act on
         it promptly. You do not need to give a reason.
 
         If you prefer email, contact details are on our
@@ -49,7 +49,7 @@ body:
       options:
         - Remove the listing entirely
         - Change the name or description
-        - Replace the screenshot
+        - Replace the preview image
         - Fix a broken or wrong link
         - Something else
     validations:

@@ -15,7 +15,7 @@ export const siteConfig = {
   author: "Dunite Labs",
   tagline: "A curated gallery of the internet's best sites.",
   description:
-    "Handpicked is an open-source, hand-curated directory of remarkable websites. Every entry gets a live screenshot, a short description, and a category — add one with a pull request, or through our submission form.",
+    "Handpicked is an open-source, hand-curated directory of remarkable websites. Every entry gets a preview image, a short description, and a category — add one with a pull request, or through our submission form.",
   url: trimSlash(rawUrl),
   repo: trimSlash(rawRepo),
   /** Used for deterministic sitemap dates under Cache Components. */

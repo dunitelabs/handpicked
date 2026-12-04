@@ -29,6 +29,16 @@ function normalizeUrl(value: string) {
   return value.replace(/\/+$/, "").toLowerCase();
 }
 
+/** Extensions checked, in order, for a slug-named preview image. */
+const PREVIEW_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+
+/** True when `public/previews/<slug>.<ext>` exists for a supported extension. */
+function hasLocalPreview(slug: string) {
+  return PREVIEW_EXTENSIONS.some((extension) =>
+    fs.existsSync(path.join(root, "public", "previews", `${slug}${extension}`)),
+  );
+}
+
 console.log(`\n${dim("Validating content…")}\n`);
 
 if (!fs.existsSync(sitesDir)) {
@@ -69,6 +79,7 @@ const seenSlugs = new Set<string>();
 const seenUrls = new Map<string, string>();
 const tagUsage = new Map<string, number>();
 const categoryUsage = new Map<string, number>();
+const missingPreview: string[] = [];
 let featuredCount = 0;
 
 for (const file of files) {
@@ -127,6 +138,10 @@ for (const file of files) {
     }
   }
 
+  if (!site.preview && !hasLocalPreview(slug)) {
+    missingPreview.push(slug);
+  }
+
   const addedAt = new Date(`${site.addedAt}T00:00:00Z`).getTime();
   const now = Date.now();
   if (Number.isFinite(addedAt) && addedAt > now + 24 * 60 * 60 * 1000) {
@@ -149,6 +164,12 @@ if (featuredCount === 0) {
 }
 if (featuredCount > 8) {
   warnings.push(`content/sites: ${featuredCount} featured sites — consider keeping this to 4–6`);
+}
+
+if (missingPreview.length > 0) {
+  warnings.push(
+    `${missingPreview.length} site(s) have no preview image — their cards will show the monogram. Add public/previews/<slug>.jpg for: ${missingPreview.join(", ")}`,
+  );
 }
 
 console.log("");

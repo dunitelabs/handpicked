@@ -57,9 +57,9 @@ export default function TermsPage() {
         <h2>1. What the site is</h2>
         <p>
           The site is a free directory of third-party websites, with original commentary and
-          automatically generated screenshots. It is provided for information and discovery only.
-          See the <Link href="/legal">Legal &amp; content policy</Link> for how we treat third-party
-          content and how to request removal.
+          hand-added preview images. It is provided for information and discovery only. See the{" "}
+          <Link href="/legal">Legal &amp; content policy</Link> for how we treat third-party content
+          and how to request removal.
         </p>
 
         <h2>2. Acceptable use</h2>
@@ -83,8 +83,8 @@ export default function TermsPage() {
         <p>
           The site&apos;s source code is released under the MIT license. The editorial content — the
           original descriptions, curation, and site design — belongs to us. You may reuse short,
-          attributed excerpts for commentary or review. Screenshots and third-party names remain the
-          property of their owners, as described in the Legal &amp; content policy.
+          attributed excerpts for commentary or review. Preview images and third-party names remain
+          the property of their owners, as described in the Legal &amp; content policy.
         </p>
 
         <h2>4. Third-party sites and links</h2>
@@ -115,7 +115,7 @@ export default function TermsPage() {
           The site and its content are provided &quot;as is&quot; and &quot;as available&quot;,
           without warranties of any kind, whether express or implied, including merchantability,
           fitness for a particular purpose, and non-infringement. We do not warrant that the site
-          will be uninterrupted, error-free, or that any listing, screenshot, or link is accurate or
+          will be uninterrupted, error-free, or that any listing, preview, or link is accurate or
           current.
         </p>
 

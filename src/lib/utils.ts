@@ -40,17 +40,27 @@ export function absoluteUrl(pathname: string) {
 }
 
 /**
- * Screenshot sources for a site, tried in order by the client preview component.
- * A local `preview` path (e.g. /previews/site.jpg) always wins, so contributors
- * can pin a stable image when a third-party service misbehaves.
+ * Preview sources for a site, tried in order by the client preview component.
+ *
+ * Previews are manual by design. Add an image at `public/previews/<slug>.jpg`
+ * (any supported extension) or set the site's `preview` field, and it is shown
+ * as-is. Sites without an image fall back to the accent-tinted monogram.
+ *
+ * Live screenshot services are unreliable for the JavaScript-heavy sites this
+ * directory favours — they often return placeholders — so they are opt-in:
+ * set `PREVIEW_REMOTE_FALLBACK=true` to use them when no image is set.
  */
 export function getPreviewSources(site: { url: string; preview?: string }): string[] {
   if (site.preview) {
     return [site.preview];
   }
 
-  return [
-    `https://image.thum.io/get/width/1280/crop/960/noanimate/${site.url}`,
-    `https://s.wordpress.com/mshots/v1/${encodeURIComponent(site.url)}?w=1280&h=960`,
-  ];
+  if (process.env.PREVIEW_REMOTE_FALLBACK === "true") {
+    return [
+      `https://image.thum.io/get/width/1280/crop/960/noanimate/${site.url}`,
+      `https://s.wordpress.com/mshots/v1/${encodeURIComponent(site.url)}?w=1280&h=960`,
+    ];
+  }
+
+  return [];
 }

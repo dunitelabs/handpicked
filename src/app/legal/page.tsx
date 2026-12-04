@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/utils";
 export const metadata: Metadata = pageMetadata({
   title: "Legal & content policy",
   description:
-    "How Handpicked handles screenshots, third-party names, advertising, and removal requests — plus the policies that keep the directory fair and transparent.",
+    "How Handpicked handles previews, third-party names, advertising, and removal requests — plus the policies that keep the directory fair and transparent.",
   path: "/legal",
 });
 
@@ -26,11 +26,11 @@ const sections = [
   },
   {
     id: "content",
-    title: "Content, screenshots & copyright",
+    title: "Content, previews & copyright",
     body: [
       "Every listing has an original description written for this directory. We do not reproduce a site's own marketing copy, logos, or long-form content.",
-      "Screenshots are generated automatically by third-party screenshot services when a page is viewed. A screenshot is a reduced, low-resolution preview that identifies and links back to the site it depicts. It is used here for the purpose of commentary, identification, and navigation only.",
-      "Website names, titles, and screenshots remain the property of their respective owners. They are used in a referential way to describe the site and are not licensed, sold, or sublicensed by us.",
+      "Previews are reduced, low-resolution still images of each listed site, added by the maintainers for identification and commentary. Each preview links back to the site it depicts and is used for the purpose of commentary, identification, and navigation only.",
+      "Website names, titles, and preview images remain the property of their respective owners. They are used in a referential way to describe the site and are not licensed, sold, or sublicensed by us.",
     ],
   },
   {
@@ -45,7 +45,7 @@ const sections = [
     id: "accuracy",
     title: "Accuracy and availability",
     body: [
-      'Listings and screenshots are provided "as is", without warranty of any kind. Third-party sites change, move, or disappear, and a preview can lag behind the live page or be captured incorrectly.',
+      'Listings and previews are provided "as is", without warranty of any kind. Third-party sites change, move, or disappear, and a preview can lag behind the live page.',
       "We are not responsible for the content, policies, or practices of any site we link to. When you follow an outbound link, that site's own terms and privacy policy apply.",
     ],
   },
@@ -53,7 +53,7 @@ const sections = [
     id: "removal",
     title: "Removal & takedown requests",
     body: [
-      "If you own a site listed here and would like it removed, renamed, re-described, or re-screenshotted, open a removal request and we will act on it promptly. You do not need to give a reason, and there is no charge.",
+      "If you own a site listed here and would like it removed, renamed, re-described, or given a new preview, open a removal request and we will act on it promptly. You do not need to give a reason, and there is no charge.",
       "We honor good-faith requests to remove content that infringes copyright or other rights. Because this is a small, non-commercial directory, most issues can be resolved with a quick edit — but removal is always available.",
     ],
   },

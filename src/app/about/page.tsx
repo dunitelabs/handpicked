@@ -61,9 +61,9 @@ const faqs = [
       "Always. If you own a listed site and want it removed or changed, open a removal request and we will handle it promptly, free of charge. See the Legal & content policy for how that works.",
   },
   {
-    question: "Why do some screenshots look wrong?",
+    question: "Where do the preview images come from?",
     answer:
-      "Previews are captured live by a third-party service. Some sites block automated browsers or change often. If a screenshot is persistently broken, open an issue and we can pin a custom image.",
+      "Previews are added by hand and checked in with each site, so they always show the site as it was curated. A site without one falls back to a typographic monogram. If a preview looks stale, open an issue and we can update it.",
   },
 ];
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
             This collection is an attempt to answer that. Each entry is a site that made us stop,
             look closer, and send the link to someone else. There are no rankings, no sponsored
             placements, and no infinite scroll. Just {stats.sites} places worth your time, with a
-            screenshot and a sentence explaining why.
+            preview image and a sentence explaining why.
           </p>
 
           <h2>What gets included</h2>
@@ -161,9 +161,10 @@ export default function AboutPage() {
             small consent banner gates them, and nothing non-essential loads until you choose.
           </p>
           <p>
-            Preview screenshots are fetched from a third-party screenshot service. If a site blocks
-            it, the card falls back to a typographic placeholder instead of a broken image. You can
-            override any preview by adding a local image path to that site&apos;s JSON file.
+            Previews are added by hand: drop an image named after the site in{" "}
+            <code>public/previews/</code> and it is matched automatically. A site with no image
+            shows a typographic monogram instead of a broken frame, and any site can point at a
+            different file or URL with a <code>preview</code> field.
           </p>
         </div>
       </section>

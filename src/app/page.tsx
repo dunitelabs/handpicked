@@ -72,7 +72,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
               Handpicked is a curated directory of sites worth your attention. Every entry gets a
-              live screenshot, a short description, and a place in the open-source collection.
+              preview image, a short description, and a place in the open-source collection.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/sites" className="btn-primary">
