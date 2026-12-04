@@ -32,7 +32,7 @@ function Switch({
         onClick={() => onChange(!checked)}
         className={cn(
           "relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors",
-          checked ? "border-lime bg-lime/90" : "border-line bg-white/[0.04]",
+          checked ? "border-accent bg-accent/90" : "border-line bg-surface",
         )}
       >
         <span
@@ -81,14 +81,14 @@ export function CookieBanner() {
       <div className="container-page flex flex-col gap-4 py-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[10px] tracking-[0.18em] text-lime uppercase">
+            <p className="font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
               Your privacy
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               This site is free to read. We use optional cookies and similar technology to show ads
               and to understand which sites people find useful. Nothing non-essential runs until you
               choose. Read the{" "}
-              <Link href="/privacy" className="text-lime underline underline-offset-2">
+              <Link href="/privacy" className="text-accent underline underline-offset-2">
                 Privacy &amp; Cookie Policy
               </Link>
               .
@@ -117,7 +117,7 @@ export function CookieBanner() {
         </div>
 
         {customize ? (
-          <div className="flex flex-col gap-5 rounded-2xl border border-line bg-white/[0.02] p-5">
+          <div className="flex flex-col gap-5 rounded-2xl border border-line bg-surface/70 p-5">
             <div className="flex items-start justify-between gap-4 border-b border-line/70 pb-5">
               <div>
                 <p className="text-sm font-medium text-paper">Strictly necessary</p>

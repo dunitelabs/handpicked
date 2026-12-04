@@ -75,7 +75,7 @@ export default function ContributePage() {
       <header className="max-w-3xl">
         <p className="eyebrow">Contribute</p>
         <h1 className="display-title mt-6 text-5xl sm:text-7xl">
-          Add a site in one <em className="italic-display text-lime">pull request</em>.
+          Add a site in one <em className="italic-display text-accent">pull request</em>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
           The collection is open source and content-first. If you can write a short, honest
@@ -83,7 +83,7 @@ export default function ContributePage() {
         </p>
         <p className="mt-6 text-sm text-muted">
           Prefer not to write JSON?{" "}
-          <Link href="/submit" className="font-medium text-lime hover:text-lime-soft">
+          <Link href="/submit" className="font-medium text-accent hover:text-accent-soft">
             Use the submission form
           </Link>{" "}
           instead — no GitHub account needed.
@@ -154,7 +154,7 @@ export default function ContributePage() {
                 "The category and tags actually fit.",
               ].map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm text-muted">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                   {item}
                 </li>
               ))}
@@ -177,7 +177,7 @@ export default function ContributePage() {
             <h2 className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
               Commands
             </h2>
-            <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-ink/80 p-4 font-mono text-xs leading-relaxed text-paper/80">
+            <pre className="mt-4 overflow-x-auto rounded-lg border border-line bg-ink-soft p-4 font-mono text-xs leading-relaxed text-paper/85">
               <code>{`pnpm install
 pnpm new
 pnpm validate

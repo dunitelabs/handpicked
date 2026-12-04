@@ -32,7 +32,7 @@ export default function SubmitPage() {
       <header className="max-w-3xl">
         <p className="eyebrow">Submit</p>
         <h1 className="display-title mt-6 text-5xl sm:text-7xl">
-          Send us a site worth <em className="italic-display text-lime">keeping</em>.
+          Send us a site worth <em className="italic-display text-accent">keeping</em>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
           Fill in the form, or paste a site JSON object if you prefer. Either way it is validated
@@ -40,7 +40,7 @@ export default function SubmitPage() {
         </p>
         <p className="mt-4 text-sm text-muted">
           Prefer Git?{" "}
-          <Link href="/contribute" className="font-medium text-lime hover:text-lime-soft">
+          <Link href="/contribute" className="font-medium text-accent hover:text-accent-soft">
             Contribute with a pull request
           </Link>{" "}
           instead.
@@ -60,7 +60,7 @@ export default function SubmitPage() {
             <ul className="mt-4 space-y-3">
               {checks.map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm text-muted">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                   {item}
                 </li>
               ))}
@@ -94,7 +94,7 @@ export default function SubmitPage() {
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Own a site that is listed and want it changed or removed? Email{" "}
               <a
-                className="text-lime hover:text-lime-soft"
+                className="text-accent hover:text-accent-soft"
                 href={`mailto:${legalConfig.contactEmail}?subject=Listing%20removal%20request`}
               >
                 {legalConfig.contactEmail}
@@ -103,7 +103,7 @@ export default function SubmitPage() {
             </p>
             <Link
               href="/legal"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-lime hover:text-lime-soft"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-soft"
             >
               Content policy
               <ArrowUpRightIcon className="h-3.5 w-3.5" />

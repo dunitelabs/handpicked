@@ -11,7 +11,7 @@ type Issue = { path: string; message: string };
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-line bg-surface/60 px-4 py-3 text-sm text-paper transition-colors placeholder:text-muted/60 focus:border-lime/60 focus:outline-none";
+  "mt-2 w-full rounded-xl border border-line bg-surface/60 px-4 py-3 text-sm text-paper transition-colors placeholder:text-muted/60 focus:border-accent/60 focus:outline-none";
 
 const labelClass = "font-mono text-[10px] tracking-[0.18em] text-muted uppercase";
 
@@ -33,7 +33,7 @@ export function SubmitForm({ categories }: { categories: CategoryOption[] }) {
   const [description, setDescription] = useState("");
   const [note, setNote] = useState("");
   const [tags, setTags] = useState("");
-  const [accent, setAccent] = useState("#d8ff4f");
+  const [accent, setAccent] = useState("#3b82f6");
   const [submittedBy, setSubmittedBy] = useState("");
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -123,8 +123,8 @@ export function SubmitForm({ categories }: { categories: CategoryOption[] }) {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-lime/40 bg-surface/60 p-8 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-lime/15 text-lime">
+      <div className="rounded-2xl border border-accent/40 bg-surface/60 p-8 text-center">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent/15 text-accent">
           <CheckIcon className="h-6 w-6" />
         </span>
         <h2 className="mt-5 text-xl font-semibold text-paper">Thanks — it is in the queue.</h2>
@@ -166,7 +166,7 @@ export function SubmitForm({ categories }: { categories: CategoryOption[] }) {
             type="button"
             onClick={() => setMode(value)}
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-              mode === value ? "bg-lime text-ink" : "text-muted hover:text-paper"
+              mode === value ? "bg-accent text-on-accent" : "text-muted hover:text-paper"
             }`}
           >
             {value === "form" ? "Fill the form" : "Paste JSON"}

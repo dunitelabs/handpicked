@@ -27,10 +27,10 @@ export function ShareButton({ title }: { title: string }) {
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:border-[#444a57] hover:text-paper"
+      className="inline-flex items-center gap-2 rounded-[7px] border border-line px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:border-line-strong hover:text-paper"
       aria-label={`Share ${title}`}
     >
-      {copied ? <CheckIcon className="h-4 w-4 text-lime" /> : <ShareIcon className="h-4 w-4" />}
+      {copied ? <CheckIcon className="h-4 w-4 text-accent" /> : <ShareIcon className="h-4 w-4" />}
       {copied ? "Link copied" : "Share"}
     </button>
   );

@@ -1,10 +1,9 @@
 import Link from "next/link";
 
-import { HeaderSearch } from "@/components/header-search";
-import { GitHubIcon, SearchIcon } from "@/components/icons";
+import { GitHubIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme";
 import { navLinks, siteConfig } from "@/lib/config";
-import { getStats } from "@/lib/sites";
 
 function ArrowIcon({ className }: { className?: string }) {
   return (
@@ -21,18 +20,12 @@ function ArrowIcon({ className }: { className?: string }) {
 }
 
 export function SiteHeader() {
-  const stats = getStats();
-
   return (
     <header className="site-header">
-      <div className="container-page flex h-16 items-center gap-4">
+      <div className="container-page flex h-14 items-center gap-3">
         <Logo className="shrink-0" />
 
-        <div className="mx-auto hidden w-full max-w-md md:block">
-          <HeaderSearch count={stats.sites} />
-        </div>
-
-        <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="ml-4 hidden items-center gap-0.5 md:flex">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} className="nav-link">
               {link.label}
@@ -40,10 +33,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-2">
-          <Link href="/sites" className="icon-button md:hidden" aria-label="Search sites">
-            <SearchIcon className="h-4 w-4" />
-          </Link>
+        <div className="ml-auto flex items-center gap-2">
+          <ThemeToggle />
 
           <a
             href={siteConfig.repo}
@@ -60,7 +51,7 @@ export function SiteHeader() {
             <ArrowIcon className="h-3.5 w-3.5" />
           </Link>
 
-          <details className="relative lg:hidden">
+          <details className="relative md:hidden">
             <summary className="menu-button" aria-label="Open menu">
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
                 <path
@@ -72,16 +63,6 @@ export function SiteHeader() {
               </svg>
             </summary>
             <div className="mobile-menu">
-              <form action="/sites" method="get" role="search" className="relative mb-2">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
-                <input
-                  type="search"
-                  name="q"
-                  placeholder="Search sites…"
-                  aria-label="Search sites"
-                  className="h-10 w-full rounded-xl border border-line bg-ink/70 pr-3 pl-9 text-sm text-paper placeholder:text-muted/70 focus:border-lime/60 focus:outline-none"
-                />
-              </form>
               <nav aria-label="Mobile" className="flex flex-col">
                 {navLinks.map((link) => (
                   <Link key={link.href} href={link.href}>
@@ -89,14 +70,14 @@ export function SiteHeader() {
                     <ArrowIcon className="h-3.5 w-3.5 text-muted" />
                   </Link>
                 ))}
-                <div className="my-2 h-px bg-line" />
+                <div className="my-1.5 h-px bg-line" />
                 <Link href="/contribute">
                   Contribute
                   <ArrowIcon className="h-3.5 w-3.5 text-muted" />
                 </Link>
                 <Link href="/submit">
                   Submit a site
-                  <ArrowIcon className="h-3.5 w-3.5 text-lime" />
+                  <ArrowIcon className="h-3.5 w-3.5 text-accent" />
                 </Link>
                 <a href={siteConfig.repo} target="_blank" rel="noopener noreferrer">
                   GitHub

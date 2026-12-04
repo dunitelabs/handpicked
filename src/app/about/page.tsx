@@ -91,7 +91,7 @@ export default function AboutPage() {
       <header className="max-w-3xl">
         <p className="eyebrow">About</p>
         <h1 className="display-title mt-6 text-5xl sm:text-7xl">
-          A small antidote to the <em className="italic-display text-lime">algorithmic</em> feed.
+          A small antidote to the <em className="italic-display text-accent">algorithmic</em> feed.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
           The web is enormous, and most of it is designed to keep you scrolling. Handpicked is the
@@ -124,7 +124,7 @@ export default function AboutPage() {
         <div className="space-y-4">
           {criteria.map((item, index) => (
             <div key={item.title} className="rounded-2xl border border-line bg-surface/50 p-5">
-              <span className="font-mono text-[11px] text-lime">0{index + 1}</span>
+              <span className="font-mono text-[11px] text-accent">0{index + 1}</span>
               <h3 className="mt-2 text-base font-semibold text-paper">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
             </div>

@@ -32,7 +32,7 @@ export default function TermsPage() {
       <header className="max-w-3xl">
         <p className="eyebrow">Terms</p>
         <h1 className="display-title mt-6 text-5xl sm:text-6xl">
-          Terms of <em className="italic-display text-lime">use</em>.
+          Terms of <em className="italic-display text-accent">use</em>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
           Fairly standard, and shorter than most. Use the site as intended, respect the listed

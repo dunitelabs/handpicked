@@ -23,13 +23,13 @@ export function CategoryCard({ category, count }: { category: Category; count: n
       </div>
 
       <div>
-        <h3 className="text-base font-semibold tracking-tight text-paper transition-colors duration-200 group-hover:text-lime">
+        <h3 className="text-base font-semibold tracking-tight text-paper transition-colors duration-200 group-hover:text-accent">
           {category.name}
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{category.description}</p>
       </div>
 
-      <span className="mt-auto inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors duration-200 group-hover:text-lime">
+      <span className="mt-auto inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors duration-200 group-hover:text-accent">
         Browse
         <ArrowRightIcon className="h-3.5 w-3.5" />
       </span>

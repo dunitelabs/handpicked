@@ -64,16 +64,15 @@ export default async function SitePage({ params }: SitePageProps) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      { "@type": "ListItem", position: 2, name: "All sites", item: `${siteConfig.url}/sites` },
       {
         "@type": "ListItem",
-        position: 3,
+        position: 2,
         name: category?.name ?? site.category,
         item: `${siteConfig.url}/categories/${site.category}`,
       },
       {
         "@type": "ListItem",
-        position: 4,
+        position: 3,
         name: site.name,
         item: `${siteConfig.url}/sites/${site.slug}`,
       },
@@ -124,7 +123,7 @@ export default async function SitePage({ params }: SitePageProps) {
               {category?.name ?? site.category}
             </Link>
             {site.featured ? (
-              <span className="rounded-full border border-lime/30 bg-lime/10 px-2 py-0.5 font-mono text-[10px] tracking-wider text-lime uppercase">
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] tracking-wider text-accent uppercase">
                 Featured
               </span>
             ) : null}
@@ -135,7 +134,7 @@ export default async function SitePage({ params }: SitePageProps) {
           <p className="mt-5 text-lg leading-relaxed text-muted">{site.description}</p>
 
           {site.note ? (
-            <blockquote className="mt-7 border-l-2 border-lime/60 pl-4 text-base leading-relaxed text-paper/90 italic">
+            <blockquote className="mt-7 border-l-2 border-accent/60 pl-4 text-base leading-relaxed text-paper/90 italic">
               {site.note}
             </blockquote>
           ) : null}
@@ -168,7 +167,10 @@ export default async function SitePage({ params }: SitePageProps) {
                 Category
               </dt>
               <dd className="mt-1.5">
-                <Link href={`/categories/${site.category}`} className="text-paper hover:text-lime">
+                <Link
+                  href={`/categories/${site.category}`}
+                  className="text-paper hover:text-accent"
+                >
                   {category?.name ?? site.category}
                 </Link>
               </dd>
@@ -190,7 +192,7 @@ export default async function SitePage({ params }: SitePageProps) {
                   href={site.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-paper hover:text-lime"
+                  className="text-paper hover:text-accent"
                 >
                   {domain}
                 </a>
@@ -244,9 +246,9 @@ export default async function SitePage({ params }: SitePageProps) {
           <SectionHeading
             eyebrow="Keep going"
             title="You might also like these."
-            action={{ href: "/sites", label: "Browse all sites" }}
+            action={{ href: "/#browse", label: "Browse all sites" }}
           />
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {related.map((item, index) => (
               <SiteCard
                 key={item.slug}

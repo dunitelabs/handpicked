@@ -21,8 +21,8 @@ export function LegalNav({ current }: { current: string }) {
             className={cn(
               "rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide transition-colors",
               active
-                ? "border-lime bg-lime/10 text-lime"
-                : "border-line text-muted hover:border-[#414652] hover:text-paper",
+                ? "border-accent bg-accent/10 text-accent"
+                : "border-line text-muted hover:border-line-strong hover:text-paper",
             )}
           >
             {page.label}

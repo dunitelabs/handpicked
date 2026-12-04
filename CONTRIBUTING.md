@@ -92,8 +92,8 @@ pnpm validate
 pnpm dev
 ```
 
-Open the home page, `/sites`, and `/sites/<slug>`. Confirm the card, the
-preview image, the tags, and the detail page all look right.
+Open the home page (the directory lives there) and `/sites/<slug>`. Confirm the
+card, the preview image, the tags, and the detail page all look right.
 
 ### 5. Open a pull request
 

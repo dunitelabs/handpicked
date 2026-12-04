@@ -6,7 +6,7 @@ import { removalChannel, siteConfig } from "@/lib/config";
 import { getStats } from "@/lib/sites";
 
 const exploreLinks = [
-  { href: "/sites", label: "All sites" },
+  { href: "/#browse", label: "Browse all sites" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About" },
   { href: "/contribute", label: "Contribute" },
@@ -132,7 +132,7 @@ export function SiteFooter() {
               <CookiePreferencesButton className="footer-link text-left" />
               <Link
                 href="/submit"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-lime hover:text-lime-soft"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-soft"
               >
                 Suggest a site
                 <span aria-hidden="true">↗</span>

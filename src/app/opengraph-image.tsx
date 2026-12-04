@@ -19,33 +19,32 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         overflow: "hidden",
-        background: "#07080a",
-        color: "#f4f2ec",
-        padding: "64px 72px",
+        background: "#09090b",
+        color: "#fafafa",
+        padding: "68px 76px",
+        fontFamily: "sans-serif",
       }}
     >
       <div
         style={{
           position: "absolute",
-          top: -200,
-          left: -140,
-          width: 640,
-          height: 640,
-          borderRadius: 999,
-          background: "#d8ff4f",
-          opacity: 0.14,
+          inset: 0,
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
         }}
       />
       <div
         style={{
           position: "absolute",
-          bottom: -240,
-          right: -120,
-          width: 580,
-          height: 580,
+          top: -160,
+          right: -80,
+          width: 520,
+          height: 520,
           borderRadius: 999,
-          background: "#9f8cff",
-          opacity: 0.13,
+          background: "#3b82f6",
+          opacity: 0.16,
+          filter: "blur(40px)",
         }}
       />
 
@@ -55,26 +54,26 @@ export default function Image() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: 42,
-            height: 42,
-            borderRadius: 12,
-            background: "#d8ff4f",
+            width: 46,
+            height: 46,
+            borderRadius: 10,
+            background: "#3b82f6",
           }}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path
               d="M12 2c.55 4.7 2.3 7.45 8 8-5.7.55-7.45 3.3-8 8-.55-4.7-2.3-7.45-8-8 5.7-.55 7.45-3.3 8-8Z"
-              fill="#07080a"
+              fill="#ffffff"
             />
           </svg>
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: 24,
-            letterSpacing: 5,
+            fontSize: 22,
+            letterSpacing: 6,
             textTransform: "uppercase",
-            color: "#9ba1ad",
+            color: "#9b9ba5",
           }}
         >
           Handpicked
@@ -85,16 +84,17 @@ export default function Image() {
         <div
           style={{
             display: "flex",
-            maxWidth: 980,
-            fontSize: 86,
-            lineHeight: 1.05,
+            maxWidth: 940,
+            fontSize: 84,
+            fontWeight: 700,
+            lineHeight: 1.03,
             letterSpacing: -3,
           }}
         >
-          The web is still full of wonder.
+          The handpicked index.
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#9ba1ad" }}>
-          A curated, open-source gallery of the internet&apos;s best sites.
+        <div style={{ display: "flex", fontSize: 27, color: "#9b9ba5" }}>
+          A fast, open-source index of the internet&apos;s best sites.
         </div>
       </div>
 
@@ -103,14 +103,14 @@ export default function Image() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          borderTop: "1px solid #242830",
+          borderTop: "1px solid #26262d",
           paddingTop: 24,
           fontSize: 22,
-          color: "#9ba1ad",
+          color: "#9b9ba5",
         }}
       >
-        <span style={{ display: "flex" }}>{host}</span>
-        <span style={{ display: "flex" }}>Design · Experiments · Data · Science · Music</span>
+        <span>{host}</span>
+        <span style={{ color: "#3b82f6" }}>{`${siteConfig.launchYear} · curated by hand`}</span>
       </div>
     </div>,
     { ...size },

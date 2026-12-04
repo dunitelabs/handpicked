@@ -87,7 +87,7 @@ export default function LegalPage() {
       <header className="max-w-3xl">
         <p className="eyebrow">Legal</p>
         <h1 className="display-title mt-6 text-5xl sm:text-6xl">
-          The rules, in <em className="italic-display text-lime">plain words</em>.
+          The rules, in <em className="italic-display text-accent">plain words</em>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
           What this site is, how it treats other people&apos;s work, and how to have a listing

@@ -12,7 +12,7 @@ export function CategoryTile({ category, count }: { category: Category; count: n
       style={{ "--accent": category.accent } as CSSProperties}
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-[15px] leading-tight font-semibold tracking-tight text-paper transition-colors group-hover:text-lime">
+        <h3 className="text-[15px] leading-tight font-semibold tracking-tight text-paper transition-colors group-hover:text-accent">
           {category.name}
         </h3>
         <span className="cat-tile-count">{count}</span>

@@ -25,7 +25,7 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
-  { href: "/sites", label: "All sites" },
+  { href: "/#browse", label: "Browse" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About" },
 ] as const;

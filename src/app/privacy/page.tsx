@@ -56,7 +56,7 @@ export default function PrivacyPage() {
       <header className="max-w-3xl">
         <p className="eyebrow">Privacy</p>
         <h1 className="display-title mt-6 text-5xl sm:text-6xl">
-          Privacy &amp; <em className="italic-display text-lime">cookies</em>.
+          Privacy &amp; <em className="italic-display text-accent">cookies</em>.
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
           The short version: we collect as little as possible, nothing non-essential runs before you
@@ -150,7 +150,7 @@ export default function PrivacyPage() {
                     className={
                       row.choice === "Always on"
                         ? "font-mono text-[11px] text-muted"
-                        : "font-mono text-[11px] text-lime"
+                        : "font-mono text-[11px] text-accent"
                     }
                   >
                     {row.choice}

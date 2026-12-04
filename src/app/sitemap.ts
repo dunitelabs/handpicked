@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 
 import { legalConfig, siteConfig } from "@/lib/config";
-import { getCategories, getLatestSiteDate, getSites } from "@/lib/sites";
+import { getCategories, getSites } from "@/lib/sites";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const latest = getLatestSiteDate();
   const sites = getSites();
   const categories = getCategories();
 
@@ -14,12 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: siteConfig.updatedAt,
       changeFrequency: "weekly",
       priority: 1,
-    },
-    {
-      url: `${siteConfig.url}/sites`,
-      lastModified: latest,
-      changeFrequency: "weekly",
-      priority: 0.9,
     },
     {
       url: `${siteConfig.url}/categories`,
