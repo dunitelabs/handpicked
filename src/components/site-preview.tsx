@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -16,9 +16,10 @@ type SitePreviewProps = {
 };
 
 /**
- * Renders a live screenshot of a site with a resilient fallback chain:
- * each source gets `timeoutMs`, then we move to the next. If every source
- * fails, an accent-tinted monogram stays in place, so cards never look broken.
+ * Renders a site preview with a resilient fallback chain. Each source in
+ * `sources` gets `timeoutMs`, then we move to the next. If every source is
+ * missing or fails, an accent-tinted monogram stays in place, so cards never
+ * look broken.
  */
 export function SitePreview({
   sources,
@@ -45,6 +46,16 @@ export function SitePreview({
     return () => window.clearTimeout(timer);
   }, [loaded, failed, src, timeoutMs, index]);
 
+  // A preview that finished loading before React attached its handlers — a
+  // cached image during hydration, for example — never fires `onLoad`, so the card
+  // stayed blank and the timeout above then skipped a perfectly good image. When
+  // the element mounts, reveal it if it is already complete.
+  const revealIfComplete = useCallback((element: HTMLImageElement | null) => {
+    if (element?.complete && element.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, []);
+
   return (
     <div className={cn("preview", className)} style={{ "--accent": accent } as CSSProperties}>
       <div className="preview-fallback" aria-hidden="true" />
@@ -53,9 +64,10 @@ export function SitePreview({
       </div>
 
       {!failed && src ? (
-        // eslint-disable-next-line @next/next/no-img-element -- third-party screenshot services, no optimizer needed
+        // eslint-disable-next-line @next/next/no-img-element -- preview images are served as-is, no optimizer needed
         <img
           key={src}
+          ref={revealIfComplete}
           src={src}
           alt={alt}
           width={1280}
