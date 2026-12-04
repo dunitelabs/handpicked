@@ -92,7 +92,7 @@ Open [http://localhost:3000](http://localhost:3000).
 │     ├─ bruno-simon.json      # one file per site; the file name is the slug
 │     └─ …
 ├─ public/
-│  └─ previews/                # preview images, named by site slug
+│  └─ previews/                # WebP previews, named by site slug
 ├─ scripts/
 │  ├─ validate-content.ts      # pnpm validate
 │  ├─ new-site.ts              # pnpm new
@@ -171,25 +171,31 @@ The JSON file name becomes the URL slug, so `the-pudding.json` is served at
 
 ## Scripts
 
-| Command             | What it does                                           |
-| ------------------- | ------------------------------------------------------ |
-| `pnpm dev`          | Start the dev server with Turbopack.                   |
-| `pnpm build`        | Production build (all content pages pre-rendered).     |
-| `pnpm start`        | Serve the production build.                            |
-| `pnpm validate`     | Validate categories and every site JSON file with Zod. |
-| `pnpm new`          | Interactively scaffold a new site JSON file.           |
-| `pnpm check:links`  | Check outbound links; fails only on 404/410.           |
-| `pnpm lint`         | Run ESLint.                                            |
-| `pnpm typecheck`    | Run `tsc --noEmit`.                                    |
-| `pnpm format`       | Format with Prettier + Tailwind class sorting.         |
-| `pnpm format:check` | Verify formatting without writing.                     |
-| `pnpm verify`       | Validate, format-check, lint, typecheck, and build.    |
+| Command                  | What it does                                           |
+| ------------------------ | ------------------------------------------------------ |
+| `pnpm dev`               | Start the dev server with Turbopack.                   |
+| `pnpm build`             | Production build (all content pages pre-rendered).     |
+| `pnpm start`             | Serve the production build.                            |
+| `pnpm validate`          | Validate categories and every site JSON file with Zod. |
+| `pnpm new`               | Interactively scaffold a new site JSON file.           |
+| `pnpm check:links`       | Check outbound links; fails only on 404/410.           |
+| `pnpm previews:optimize` | Convert preview images to compressed WebP.             |
+| `pnpm lint`              | Run ESLint.                                            |
+| `pnpm typecheck`         | Run `tsc --noEmit`.                                    |
+| `pnpm format`            | Format with Prettier + Tailwind class sorting.         |
+| `pnpm format:check`      | Verify formatting without writing.                     |
+| `pnpm verify`            | Validate, format-check, lint, typecheck, and build.    |
 
 ## How previews work
 
-Previews are added by hand. Drop an image at `public/previews/<slug>.jpg` and the
+Previews are added by hand. Drop an image at `public/previews/<slug>.webp` and the
 loader matches it to `content/sites/<slug>.json` automatically — no JSON change
-needed. Supported extensions are `.jpg`, `.jpeg`, `.png`, `.webp`, and `.avif`.
+needed. Supported extensions are `.webp` (preferred), `.avif`, `.jpg`, `.jpeg`, and
+`.png`.
+
+Run `pnpm previews:optimize` after adding an image: it crops to 4:3, converts to
+WebP at quality 80, and deletes the source — usually about 40% smaller than the
+equivalent JPEG with no visible difference.
 
 An explicit `preview` field on a site always wins, so you can point at a
 differently named file or a remote `https://` URL. When a site has no preview, the

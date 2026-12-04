@@ -10,11 +10,11 @@ Drop an image named after the site's slug and it is picked up automatically, wit
 no JSON change:
 
 ```text
-public/previews/bruno-simon.jpg   →   content/sites/bruno-simon.json
+public/previews/bruno-simon.webp   →   content/sites/bruno-simon.json
 ```
 
-Supported extensions, checked in this order: `.jpg`, `.jpeg`, `.png`, `.webp`,
-`.avif`.
+Supported extensions, checked in this order: `.webp`, `.avif`, `.jpg`, `.jpeg`,
+`.png`. WebP is preferred — it is smaller and is what the optimizer produces.
 
 To use a different file name, or a remote image, set the site's `preview` field
 explicitly — an explicit value always wins:
@@ -25,10 +25,23 @@ explicitly — an explicit value always wins:
 }
 ```
 
+## Compress before committing
+
+Add an image in any format, then run:
+
+```bash
+pnpm previews:optimize
+```
+
+It resizes to a 4:3 1280×960 crop (top-anchored, matching the cards), converts to
+WebP at quality 80 with maximum encoder effort, and deletes the source file. That
+is typically around 40% smaller than an equivalent JPEG with no visible
+difference (SSIM 0.98–0.99).
+
 ## Guidelines
 
 - Use a 4:3 image, ideally 1280×960 or larger. The card crops from the top.
-- Keep it under ~400 KB; compress it before committing.
+- Run `pnpm previews:optimize` before committing; aim for well under 400 KB.
 - Capture the site at a desktop viewport, not a phone.
 - Do not commit screenshots you do not have the right to use.
 

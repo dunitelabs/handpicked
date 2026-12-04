@@ -8,7 +8,7 @@ const sitesDir = path.join(contentDir, "sites");
 const previewsDir = path.join(process.cwd(), "public", "previews");
 
 /** Extensions checked, in order, for a slug-named preview image. */
-const PREVIEW_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"] as const;
+const PREVIEW_EXTENSIONS = [".webp", ".avif", ".jpg", ".jpeg", ".png"] as const;
 
 type Content = {
   sites: Site[];

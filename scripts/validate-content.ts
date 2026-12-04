@@ -30,7 +30,7 @@ function normalizeUrl(value: string) {
 }
 
 /** Extensions checked, in order, for a slug-named preview image. */
-const PREVIEW_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+const PREVIEW_EXTENSIONS = [".webp", ".avif", ".jpg", ".jpeg", ".png"];
 
 /** True when `public/previews/<slug>.<ext>` exists for a supported extension. */
 function hasLocalPreview(slug: string) {

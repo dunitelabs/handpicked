@@ -154,13 +154,15 @@ that grows fastest.
 ## Preview images
 
 Previews are added by hand. Drop a 4:3 image named after the site's slug in
-`public/previews/` — for example `public/previews/bruno-simon.jpg` — and it is
-shown automatically on the card and detail page. A site with no image falls back
-to an accent-tinted monogram, so a missing preview never looks broken.
+`public/previews/` — for example `public/previews/bruno-simon.jpg` — then run
+`pnpm previews:optimize`. It crops to 4:3, converts to WebP (quality 80), and
+deletes the source. The result is shown automatically on the card and detail page.
+A site with no image falls back to an accent-tinted monogram, so a missing preview
+never looks broken.
 
 To use another file name or a remote URL, set the `preview` field on the site.
-An explicit `preview` always wins over the slug-matched file. Keep images under
-~400 KB and only commit images you have the right to use. See
+An explicit `preview` always wins over the slug-matched file. Aim for well under
+400 KB and only commit images you have the right to use. See
 [`public/previews/README.md`](public/previews/README.md).
 
 ## Content policy and rights
