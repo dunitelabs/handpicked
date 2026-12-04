@@ -2,8 +2,18 @@
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
-import { ChevronDownIcon, FilterIcon, SearchIcon, SparkIcon, XIcon } from "@/components/icons";
-import { SiteCard } from "@/components/site-card";
+import {
+  ChevronDownIcon,
+  FilterIcon,
+  GridViewIcon,
+  ListViewIcon,
+  RowsIcon,
+  SearchIcon,
+  ShuffleIcon,
+  SparkIcon,
+  XIcon,
+} from "@/components/icons";
+import { SiteCard, type SiteCardView } from "@/components/site-card";
 import type { Site } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
@@ -22,13 +32,31 @@ const sortOptions: Array<{ key: SortKey; label: string }> = [
   { key: "az", label: "A–Z" },
 ];
 
+const viewOptions: Array<{ key: SiteCardView; label: string; Icon: typeof GridViewIcon }> = [
+  { key: "grid", label: "Grid view", Icon: GridViewIcon },
+  { key: "list", label: "List view", Icon: ListViewIcon },
+  { key: "compact", label: "Compact view", Icon: RowsIcon },
+];
+
 const GENRE_LIMIT = 12;
+
+/** Deterministic per-slug hash, so "shuffle" can be re-rolled with a new seed. */
+function hashSlug(value: string, seed: number) {
+  let hash = seed >>> 0 || 1;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = Math.imul(hash ^ value.charCodeAt(index), 0x01000193);
+  }
+  return hash >>> 0;
+}
 
 export function Gallery({ sites, categories }: { sites: Site[]; categories: CategoryOption[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sort, setSort] = useState<SortKey>("featured");
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [shuffling, setShuffling] = useState(false);
+  const [view, setView] = useState<SiteCardView>("grid");
   const [genresExpanded, setGenresExpanded] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const deferredQuery = useDeferredValue(query);
@@ -52,6 +80,16 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
   }, [sites]);
 
   const visibleGenres = genresExpanded ? genres : genres.slice(0, GENRE_LIMIT);
+
+  // Pick up `?q=` from the header search (or any deep link). Reading the URL
+  // once on mount is intentional, so we opt out of the set-state heuristic.
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of ?q= on mount
+      setQuery(initial);
+    }
+  }, []);
 
   const results = useMemo(() => {
     const needle = deferredQuery.trim().toLowerCase();
@@ -80,7 +118,9 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
     });
 
     const sorted = [...filtered];
-    if (sort === "az") {
+    if (shuffling) {
+      sorted.sort((a, b) => hashSlug(a.slug, shuffleSeed) - hashSlug(b.slug, shuffleSeed));
+    } else if (sort === "az") {
       sorted.sort((a, b) => a.name.localeCompare(b.name));
     } else if (sort === "newest") {
       sorted.sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1));
@@ -90,7 +130,7 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
       );
     }
     return sorted;
-  }, [sites, category, categoryNames, deferredQuery, sort, selectedTags]);
+  }, [sites, category, categoryNames, deferredQuery, sort, selectedTags, shuffling, shuffleSeed]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -133,13 +173,29 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted" aria-live="polite">
-          <span className="font-medium text-paper">{results.length}</span>{" "}
-          {results.length === 1 ? "site" : "sites"}
-          {isFiltered ? " match your filters" : " in the collection"}
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="text-sm text-muted" aria-live="polite">
+            <span className="font-medium text-paper">{results.length}</span>{" "}
+            {results.length === 1 ? "site" : "sites"}
+            {isFiltered
+              ? results.length === 1
+                ? " matches your filters"
+                : " match your filters"
+              : " in the collection"}
+          </p>
+          {isFiltered ? (
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-[#414652] hover:text-paper"
+            >
+              <XIcon className="h-3 w-3" />
+              Reset
+            </button>
+          ) : null}
+        </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setFiltersOpen((open) => !open)}
@@ -156,16 +212,49 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
             ) : null}
           </button>
 
-          {isFiltered ? (
-            <button
-              type="button"
-              onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-[#414652] hover:text-paper"
-            >
-              <XIcon className="h-3 w-3" />
-              Reset
-            </button>
-          ) : null}
+          <button
+            type="button"
+            onClick={() => {
+              setShuffleSeed((seed) => seed + 1);
+              setShuffling(true);
+            }}
+            aria-pressed={shuffling}
+            className={cn("filter-chip", shuffling ? "filter-chip-active" : "")}
+          >
+            <ShuffleIcon className="h-3.5 w-3.5" />
+            Shuffle
+          </button>
+
+          <div className="segmented" role="group" aria-label="Sort sites">
+            {sortOptions.map((option) => (
+              <button
+                key={option.key}
+                type="button"
+                onClick={() => {
+                  setSort(option.key);
+                  setShuffling(false);
+                }}
+                aria-pressed={!shuffling && sort === option.key}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="view-toggle" role="group" aria-label="Layout">
+            {viewOptions.map(({ key, label, Icon }) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setView(key)}
+                aria-pressed={view === key}
+                aria-label={label}
+                title={label}
+              >
+                <Icon className="h-4 w-4" />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -330,37 +419,6 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
               ) : null}
             </section>
 
-            <div className="h-px bg-line/70" />
-
-            <section className="flex flex-col gap-2" aria-labelledby="filter-sort">
-              <h3
-                id="filter-sort"
-                className="px-1 font-mono text-[10px] tracking-[0.18em] text-muted uppercase"
-              >
-                Sort
-              </h3>
-              <div
-                className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-ink/50 p-1"
-                role="group"
-                aria-labelledby="filter-sort"
-              >
-                {sortOptions.map((option) => (
-                  <button
-                    key={option.key}
-                    type="button"
-                    onClick={() => setSort(option.key)}
-                    aria-pressed={sort === option.key}
-                    className={cn(
-                      "rounded-lg px-2 py-1.5 text-xs font-medium transition-colors",
-                      sort === option.key ? "bg-paper text-ink" : "text-muted hover:text-paper",
-                    )}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </section>
-
             <button
               type="button"
               onClick={() => setFiltersOpen(false)}
@@ -373,17 +431,38 @@ export function Gallery({ sites, categories }: { sites: Site[]; categories: Cate
 
         <div className="min-w-0 flex-1">
           {results.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {results.map((site, index) => (
-                <SiteCard
-                  key={site.slug}
-                  site={site}
-                  categoryLabel={categoryNames.get(site.category) ?? site.category}
-                  index={index}
-                  priority={index < 3}
-                />
-              ))}
-            </div>
+            view === "compact" ? (
+              <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface/30">
+                {results.map((site, index) => (
+                  <SiteCard
+                    key={site.slug}
+                    view="compact"
+                    site={site}
+                    categoryLabel={categoryNames.get(site.category) ?? site.category}
+                    index={index}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div
+                className={cn(
+                  view === "list"
+                    ? "flex flex-col gap-4"
+                    : "grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3",
+                )}
+              >
+                {results.map((site, index) => (
+                  <SiteCard
+                    key={site.slug}
+                    view={view}
+                    site={site}
+                    categoryLabel={categoryNames.get(site.category) ?? site.category}
+                    index={index}
+                    priority={index < 3}
+                  />
+                ))}
+              </div>
+            )
           ) : (
             <div className="rounded-3xl border border-dashed border-line bg-surface/30 px-6 py-16 text-center">
               <p className="display-title text-3xl">Nothing here yet</p>

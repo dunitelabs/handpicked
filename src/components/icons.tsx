@@ -187,3 +187,95 @@ export function ChevronDownIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function ShuffleIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m18 2 4 4-4 4M18 14l4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function GridViewIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="5.5" height="5.5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
+      <rect
+        x="11.5"
+        y="3"
+        width="5.5"
+        height="5.5"
+        rx="1.2"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <rect
+        x="3"
+        y="11.5"
+        width="5.5"
+        height="5.5"
+        rx="1.2"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <rect
+        x="11.5"
+        y="11.5"
+        width="5.5"
+        height="5.5"
+        rx="1.2"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+    </svg>
+  );
+}
+
+export function ListViewIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="3.5" width="5" height="5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="3" y="11.5" width="5" height="5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
+      <path
+        d="M10.5 4.5h6.5M10.5 7h4.5M10.5 12.5h6.5M10.5 15h4.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function RowsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="3.5" width="14" height="4" rx="1.3" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="3" y="8.5" width="14" height="4" rx="1.3" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="3" y="13.5" width="14" height="4" rx="1.3" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+export function DiceIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="8.5" cy="8.5" r="1.35" fill="currentColor" />
+      <circle cx="15.5" cy="15.5" r="1.35" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.35" fill="currentColor" />
+    </svg>
+  );
+}

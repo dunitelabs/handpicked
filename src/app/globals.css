@@ -460,11 +460,186 @@
     border-color: #3c424e;
   }
 
-  .filter-chip[data-active="true"] {
+  .filter-chip[data-active="true"],
+  .filter-chip-active {
     background: var(--color-lime);
     border-color: var(--color-lime);
     color: #07080a;
     font-weight: 600;
+  }
+
+  /* Header search ---------------------------------------------------------- */
+  .header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.025);
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .header-search:focus-within {
+    border-color: color-mix(in oklab, var(--color-lime) 55%, var(--color-line));
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(216, 255, 79, 0.09);
+  }
+
+  .header-search-icon {
+    position: absolute;
+    left: 0.85rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+
+  .header-search-input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    padding-left: 2.5rem;
+    padding-right: 2.6rem;
+    font-size: 0.85rem;
+    color: var(--color-paper);
+    outline: none;
+  }
+
+  .header-search-input::placeholder {
+    color: color-mix(in srgb, var(--color-muted) 78%, transparent);
+  }
+
+  .header-search-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .header-search-kbd {
+    position: absolute;
+    right: 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-ink);
+    padding: 0.1rem 0.4rem;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.65rem;
+    color: var(--color-muted);
+  }
+
+  /* Category tiles --------------------------------------------------------- */
+  .cat-tile {
+    --accent: var(--color-lime);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+    padding: 0.95rem 1rem;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease,
+      background-color 240ms ease;
+  }
+
+  .cat-tile::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.75;
+  }
+
+  .cat-tile:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--accent) 48%, var(--color-line));
+    background-color: rgba(255, 255, 255, 0.035);
+  }
+
+  .cat-tile-count {
+    display: inline-flex;
+    min-width: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--color-line));
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+    padding: 0.05rem 0.45rem;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.68rem;
+    color: var(--color-paper);
+  }
+
+  /* Toolbar controls ------------------------------------------------------- */
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 0.2rem;
+  }
+
+  .segmented > button {
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .segmented > button:hover {
+    color: var(--color-paper);
+  }
+
+  .segmented > button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-paper);
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 0.2rem;
+  }
+
+  .view-toggle > button {
+    display: inline-flex;
+    height: 1.9rem;
+    width: 1.9rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: var(--color-muted);
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .view-toggle > button:hover {
+    color: var(--color-paper);
+  }
+
+  .view-toggle > button[aria-pressed="true"] {
+    background: var(--color-lime);
+    color: #07080a;
   }
 
   .category-card {

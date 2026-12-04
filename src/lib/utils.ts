@@ -22,6 +22,28 @@ export function formatDate(iso: string) {
   }).format(new Date(`${iso}T00:00:00Z`));
 }
 
+/** A friendly relative age for an ISO date: "today", "yesterday", "3 days ago", … */
+export function relativeFromToday(iso: string) {
+  const then = Date.parse(`${iso}T00:00:00Z`);
+  if (Number.isNaN(then)) {
+    return iso;
+  }
+  const days = Math.max(0, Math.round((Date.now() - then) / 86_400_000));
+  if (days === 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days < 7) return `${days} days ago`;
+  if (days < 30) {
+    const weeks = Math.round(days / 7);
+    return weeks === 1 ? "last week" : `${weeks} weeks ago`;
+  }
+  if (days < 365) {
+    const months = Math.round(days / 30);
+    return months === 1 ? "last month" : `${months} months ago`;
+  }
+  const years = Math.round(days / 365);
+  return years === 1 ? "last year" : `${years} years ago`;
+}
+
 export function escapeXml(value: string) {
   return value
     .replace(/&/g, "&amp;")
