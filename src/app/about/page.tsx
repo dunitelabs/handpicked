@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
@@ -33,7 +33,7 @@ const faqs = [
   {
     question: "Who curates the collection?",
     answer:
-      "Anyone who cares enough to open a pull request. Maintainers review each submission against the criteria above, and the full edit history lives in the open.",
+      "The maintainers do. Every suggestion is reviewed against the criteria above — most additions start as a submission through our form, and each one is checked by hand before it goes live.",
   },
   {
     question: "How is the site funded?",
@@ -80,7 +80,6 @@ export default function AboutPage() {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      sameAs: [siteConfig.repo],
     },
   };
 
@@ -184,18 +183,17 @@ export default function AboutPage() {
         <div>
           <h2 className="display-title text-3xl sm:text-4xl">Know a site that belongs here?</h2>
           <p className="mt-3 text-sm text-muted">
-            The collection is one pull request away from better.
+            Send it over — every suggestion is read by hand.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="/contribute" className="btn-primary">
-            How to contribute
+          <Link href="/submit" className="btn-primary">
+            Submit a site
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
-          <a href={siteConfig.repo} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            View source
-            <ArrowUpRightIcon className="h-3.5 w-3.5" />
-          </a>
+          <Link href="/sites" className="btn-ghost">
+            Browse the collection
+          </Link>
         </div>
       </section>
     </div>

@@ -66,20 +66,20 @@ export default function HomePage() {
         <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container-page relative pt-20 pb-16 sm:pt-28">
           <div className="animate-rise max-w-4xl">
-            <p className="eyebrow">Curated by the community · Est. {siteConfig.launchYear}</p>
+            <p className="eyebrow">Hand-curated · Est. {siteConfig.launchYear}</p>
             <h1 className="display-title mt-7 text-[clamp(2.9rem,9vw,6.4rem)]">
               The web is <em className="italic-display text-lime">still</em> full of wonder.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
               Handpicked is a curated directory of sites worth your attention. Every entry gets a
-              live screenshot, a short description, and a place in the open-source collection.
+              live screenshot, a short description, and a place in the collection.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/sites" className="btn-primary">
                 Explore {stats.sites} sites
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
-              <Link href="/contribute" className="btn-ghost">
+              <Link href="/submit" className="btn-ghost">
                 Submit a site
                 <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </Link>
@@ -170,27 +170,22 @@ export default function HomePage() {
           />
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <p className="eyebrow">Open source</p>
-              <h2 className="display-title mt-4 text-4xl sm:text-5xl">Add the next great site.</h2>
+              <p className="eyebrow">Submit</p>
+              <h2 className="display-title mt-4 text-4xl sm:text-5xl">Send the next great site.</h2>
               <p className="mt-4 leading-relaxed text-muted">
-                The collection grows by pull request. If a site made you stop scrolling, it belongs
-                here.
+                Know a site that made you stop scrolling? Send it over — a maintainer reviews every
+                suggestion by hand.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/contribute" className="btn-primary">
-                How to contribute
+              <Link href="/submit" className="btn-primary">
+                Submit a site
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
-              <a
-                href={siteConfig.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost"
-              >
-                Star on GitHub
+              <Link href="/sites" className="btn-ghost">
+                Browse the collection
                 <ArrowUpRightIcon className="h-3.5 w-3.5" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

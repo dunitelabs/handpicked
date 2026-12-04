@@ -8,14 +8,14 @@ function trimSlash(value: string) {
 /**
  * Central place for branding, URLs, and social metadata.
  * Set NEXT_PUBLIC_SITE_URL and NEXT_PUBLIC_REPO_URL in your environment
- * before deploying so canonical URLs, the sitemap, and GitHub links are correct.
+ * before deploying so canonical URLs, the sitemap, and repository links are correct.
  */
 export const siteConfig = {
   name: "Handpicked",
   author: "Handpicked contributors",
   tagline: "A curated gallery of the internet's best sites.",
   description:
-    "Handpicked is an open-source, curated directory of remarkable websites. Every entry gets a live screenshot, a short description, and a category, and anyone can add one with a pull request.",
+    "Handpicked is a hand-curated directory of remarkable websites. Every entry gets a live screenshot, a short description, and a category — and you can suggest the next one in a couple of minutes.",
   url: trimSlash(rawUrl),
   repo: trimSlash(rawRepo),
   /** Used for deterministic sitemap dates under Cache Components. */
@@ -52,4 +52,4 @@ export const legalConfig = {
 } as const;
 
 /** Where takedown and removal requests are received. */
-export const removalChannel = `${siteConfig.repo}/issues/new?template=removal-request.yml`;
+export const removalChannel = `mailto:${legalConfig.contactEmail}?subject=Listing%20removal%20request`;

@@ -79,12 +79,12 @@ export default function TermsPage() {
           </li>
         </ul>
 
-        <h2>3. Our content and open-source license</h2>
+        <h2>3. Our content and license</h2>
         <p>
-          The site&apos;s source code is released under the MIT license. The editorial content — the
-          original descriptions, curation, and site design — belongs to us and its contributors. You
-          may reuse short, attributed excerpts for commentary or review. Screenshots and third-party
-          names remain the property of their owners, as described in the Legal &amp; content policy.
+          The editorial content — the original descriptions, curation, and site design — belongs to
+          us. The source code is proprietary. You may reuse short, attributed excerpts for
+          commentary or review. Screenshots and third-party names remain the property of their
+          owners, as described in the Legal &amp; content policy.
         </p>
 
         <h2>4. Third-party sites and links</h2>
@@ -103,10 +103,10 @@ export default function TermsPage() {
 
         <h2>6. Contributions</h2>
         <p>
-          If you submit a listing, edit, or other contribution through a pull request, issue, or
+          If you submit a listing, edit, or other contribution through our submission form or by
           email, you confirm you have the right to do so, and you grant us a non-exclusive,
-          worldwide, royalty-free license to use, edit, publish, and maintain it as part of the site
-          and its open-source repository. We may accept, edit, or decline any contribution.
+          worldwide, royalty-free license to use, edit, publish, and maintain it as part of the
+          site. We may accept, edit, or decline any contribution.
         </p>
 
         <h2>7. Disclaimer of warranties</h2>

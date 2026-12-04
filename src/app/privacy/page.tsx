@@ -100,8 +100,13 @@ export default function PrivacyPage() {
             pseudonymous identifier, approximate location derived from IP, and the pages you view.
           </li>
           <li>
-            <strong>Messages you send us.</strong> If you email us or open a GitHub issue, we
-            receive whatever you choose to include.
+            <strong>Sites you submit.</strong> If you suggest a site through our submission form, we
+            receive the details you enter — the site fields, and any name or email address you
+            choose to add. We use these only to review and, if needed, credit your suggestion.
+          </li>
+          <li>
+            <strong>Messages you send us.</strong> If you email us, we receive whatever you choose
+            to include.
           </li>
         </ul>
         <p>

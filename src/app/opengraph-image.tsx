@@ -94,7 +94,7 @@ export default function Image() {
           The web is still full of wonder.
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#9ba1ad" }}>
-          A curated, open-source gallery of the internet&apos;s best sites.
+          A hand-curated gallery of the internet&apos;s best sites.
         </div>
       </div>
 
